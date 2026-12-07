@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove note icons preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: every note can have a square picture. The notes list shows only that picture and the title, no description.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans.
+   LAYOUT: heading, the list on a PC and on a phone, how the picture is added in the editor (a real upload works here), then the rules. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--border:#2a2736;--bs:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--acc:#b4a2f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+svg{display:block}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+.band{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+h2{margin:44px 0 6px;font-size:21px;font-weight:800;color:var(--strong)}
+.lede{margin:0 0 22px;max-width:76ch;color:var(--soft)}.lede b{color:var(--ink);font-weight:600}
+.pair{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.lab{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+/* the square picture */
+.ic{flex:none;width:var(--s,52px);height:var(--s,52px);border-radius:var(--r,12px);overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.92);background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.08)}
+.ic.blank{background:var(--raised);color:var(--acc);font-weight:800;font-size:calc(var(--s,52px)*.42);border-color:var(--bs)}
+/* grid */
+.win{flex:1 1 560px;background:var(--bg);border:1px solid var(--bs);border-radius:18px;padding:26px 28px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.win h3{margin:0 0 4px;font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--strong)}
+.win .cnt{margin:0 0 20px;color:var(--soft);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:10px;padding:10px 10px 12px;border:1px solid var(--border);border-radius:18px;background:var(--surface);text-align:left;width:100%}
+.card:hover{background:#1c1a25}
+.card .t{padding:0 4px;font-size:15px;font-weight:700;line-height:1.3;color:var(--strong);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.6em}
+.card .ic{width:100%;height:auto;aspect-ratio:1;border-radius:12px}.card .ic svg{width:42%;height:42%}.card .ic.blank{font-size:44px}
+/* phone */
+.phone{width:340px;max-width:100%;background:var(--bg);border:1px solid var(--bs);border-radius:30px;padding:22px 14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.phone h3{margin:0 6px 14px;font-size:28px;font-weight:800;color:var(--strong)}
+.phone .list{grid-template-columns:repeat(2,1fr);gap:12px}
+.phone .card{padding:8px 8px 10px;gap:8px;border-radius:16px}
+.phone .card .t{font-size:14px}
+.phone .card .ic.blank{font-size:36px}
+/* editor */
+.ed{flex:1 1 520px;background:var(--bg);border:1px solid var(--bs);border-radius:18px;padding:22px 26px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.top{display:flex;align-items:center;gap:18px}
+.title{flex:1;font-size:28px;font-weight:700;color:var(--strong);border-bottom:1px solid var(--bs);padding:4px 0 10px;letter-spacing:-.01em}
+.pick{display:flex;flex-direction:column;align-items:center;gap:8px}
+.drop{position:relative;--s:84px;--r:18px;cursor:pointer}
+.drop .ic{border:1.5px dashed var(--bs)}
+.drop .ic.has{border:1px solid rgba(255,255,255,.12)}
+.drop .cam{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1b1530;display:grid;place-items:center;border:3px solid var(--bg)}
+.pbtn{display:flex;gap:6px}
+.sm{min-height:32px;padding:0 12px;border:1px solid var(--bs);border-radius:10px;background:var(--surface);font-size:13px;font-weight:600}
+.sm:hover{background:var(--raised)}.sm.on{border-color:var(--acc);color:var(--acc)}
+.body{margin-top:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--bs);border-radius:14px;color:var(--soft);min-height:84px}
+.say{flex:1 1 260px;max-width:46ch;color:var(--soft)}.say b{color:var(--ink)}
+.live{flex:1 1 300px}
+input[type=file]{display:none}
+.rules{margin-top:36px;max-width:76ch;color:var(--soft)}.rules li{margin:6px 0}.rules b{color:var(--ink)}
+.note{margin-top:14px;padding:14px 18px;border:1px solid var(--bs);border-left:3px solid var(--acc);border-radius:12px;background:var(--surface);max-width:76ch;color:var(--soft)}.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>A picture for every note</h1>
+  <p class="lede">Each note can have a <b>square picture</b> as its icon. You choose it from a file on your PC. The notes screen is a <b>grid</b> that shows <b>only that picture and the title</b>. No description line. A note without a picture gets a plain tile with its first letter. Try <b>Upload picture</b> in the editor below: your own image shows up in the grid right away. (It stays on this page and is not sent anywhere.)</p>
+
+  <h2>The notes grid</h2>
+  <div class="pair">
+    <div class="win"><h3>Notes</h3><p class="cnt" id="cnt"></p><ul class="list" id="pc"></ul></div>
+    <div><div class="lab">On the phone</div><div class="phone"><h3>Notes</h3><ul class="list" id="ph"></ul></div></div>
+  </div>
+
+  <h2>Adding the picture</h2>
+  <p class="lede">The picture sits next to the title in the editor. Press it, or <b>Upload picture</b>, and pick any image file. Cove cuts the middle square out of it, makes it small (about 256 px) and keeps it inside the note, so it still works with no internet.</p>
+  <div class="pair">
+    <div class="ed">
+      <div class="top">
+        <div class="pick">
+          <label class="drop" for="file" title="Upload picture"><span class="ic blank" id="edIc"></span><span class="cam"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></label>
+          <input type="file" id="file" accept="image/*">
+        </div>
+        <div class="title" id="edTitle">Servers</div>
+      </div>
+      <div class="pbtn" style="margin-top:12px"><label class="sm on" for="file" style="display:inline-flex;align-items:center;cursor:pointer">Upload picture</label><button class="sm" id="rm" type="button">Remove</button></div>
+      <div class="body">ssh -i "ajay_key" ubuntu@…</div>
+    </div>
+    <div class="say">
+      <div class="lab">What happens</div>
+      <p style="margin:0 0 10px"><b>Upload picture</b> opens your file picker. PNG, JPG and WebP all work.</p>
+      <p style="margin:0 0 10px">The picture is cut to a square from the middle, so a wide photo loses its sides, not its subject.</p>
+      <p style="margin:0">On the phone the same button opens the gallery.</p>
+    </div>
+  </div>
+
+  <ul class="rules">
+    <li><b>Grid:</b> a big square picture with the title under it, two lines at most. About four across on a wide PC window, two across on a phone. The date and the first lines of text are gone.</li>
+    <li><b>No picture:</b> a plain tile with the first letter of the title. The grid still lines up.</li>
+    <li><b>Opened note:</b> the same picture shows beside the title at the top.</li>
+    <li><b>Stored with the note:</b> in the same local database, so it is in your backup and never leaves the device.</li>
+  </ul>
+  <div class="note"><b>Small thing to know.</b> Every picture is shrunk before saving, so a 6 MB photo becomes roughly 20 to 40 KB and the grid stays fast.</div>
+</div>
+<script>
+const G=(a,b)=>`linear-gradient(135deg,${a},${b})`;
+const SVG={
+  rack:'<svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>',
+  box:'<svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+  key:'<svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg>',
+  book:'<svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>'};
+const NOTES=[
+  {t:'Servers',bg:G('#5b4bb8','#2a2150'),svg:'rack'},
+  {t:'Docker commands',bg:G('#2f7fb8','#17304a'),svg:'box'},
+  {t:'Keys and logins',bg:G('#b8764b','#4a2a17'),svg:'key'},
+  {t:'Release checklist for the March deploy and the follow-up',bg:G('#3f9a78','#173f33'),svg:'book'},
+  {t:'Ideas',blank:true}
+];
+let custom=null; // data URL of an uploaded picture, used for the first note
+const icon=(n,i,s,r)=>{
+  const st=`--s:${s}px;--r:${r}px`;
+  if(i===0&&custom) return `<span class="ic" style="${st};background-image:url(${custom})"></span>`;
+  if(n.blank) return `<span class="ic blank" style="${st}">${n.t[0].toUpperCase()}</span>`;
+  return `<span class="ic" style="${st};background:${n.bg}">${SVG[n.svg]}</span>`;
+};
+const GO_UNUSED='<svg class="go" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>';
+function draw(){
+  document.getElementById('cnt').textContent=NOTES.length+' notes';
+  document.getElementById('pc').innerHTML=NOTES.map((n,i)=>`<li><button class="card" type="button">${icon(n,i,52,12)}<span class="t">${n.t}</span></button></li>`).join('');
+  document.getElementById('ph').innerHTML=NOTES.map((n,i)=>`<li><button class="card" type="button">${icon(n,i,46,11)}<span class="t">${n.t}</span></button></li>`).join('');
+  const e=document.getElementById('edIc');
+  if(custom){e.className='ic has';e.style.cssText='--s:84px;--r:18px;background-image:url('+custom+')';e.innerHTML=''}
+  else{e.className='ic has';e.style.cssText='--s:84px;--r:18px;background:'+NOTES[0].bg;e.innerHTML=SVG.rack}
+}
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=256;
+    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+    custom=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);draw()};
+  img.src=url;
+});
+document.getElementById('rm').addEventListener('click',()=>{custom=null;draw()});
+draw();
+</script>
+</body>
+</html>

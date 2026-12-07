@@ -31,6 +31,8 @@ const MIGRATIONS: string[][] = [
       updated_at INTEGER NOT NULL
     )`,
   ],
+  // v3: a square picture for each note, kept as a small image (data URL)
+  [`ALTER TABLE notes ADD COLUMN icon TEXT`],
 ];
 
 /** Brings the database up to the latest version, tracked in SQLite's `user_version`. */

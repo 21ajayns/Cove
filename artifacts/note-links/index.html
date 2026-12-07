@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove note links preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: three ways to put a link in a note: paste an address, name it with [label](address), or use it as the right side of a Name :: value row.
+   Plus an "Add link" button in the editor for people who do not want to type the brackets.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans, mono for what you type.
+   LAYOUT: heading, what you type next to what you read (PC), the phone, the editor button, then what changes in the app. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--border:#2a2736;--bs:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--acc:#b4a2f5;--ok:#7be0a3;--mono:ui-monospace,'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+svg{display:block}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+.band{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+h2{margin:44px 0 6px;font-size:21px;font-weight:800;color:var(--strong)}
+.lede{margin:0 0 22px;max-width:76ch;color:var(--soft)}.lede b{color:var(--ink);font-weight:600}
+.pair{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.src,.out{border-radius:18px;border:1px solid var(--bs)}
+.src{flex:0 1 460px;background:var(--surface);padding:16px 18px}
+.out{flex:1 1 520px;background:var(--bg);padding:18px 22px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.lab{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.src pre{margin:0;font:13.5px/1.8 var(--mono);color:#d8d5e6;white-space:pre-wrap;overflow-wrap:anywhere}
+.src pre i{font-style:normal;color:var(--acc)}.src pre u{text-decoration:none;color:var(--faint)}
+.phone{width:340px;max-width:100%;background:var(--bg);border:1px solid var(--bs);border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hero{height:130px;background:linear-gradient(135deg,#3a2f66,#1d1832 60%,#2c2250);position:relative}
+.hero b{position:absolute;left:18px;bottom:14px;font-size:24px;font-weight:800;color:#fff}
+.card{margin:-14px 10px 14px;padding:14px 14px 6px;background:var(--surface);border:1px solid var(--border);border-radius:22px;position:relative}
+.sub{margin:0 0 6px;font-size:12.5px;color:var(--faint)}
+.hd{display:flex;align-items:center;gap:14px;margin:20px 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hd::after{content:"";flex:1;height:1px;background:var(--bs)}
+.p{margin:0 0 10px;color:var(--ink);line-height:1.7}
+.row{display:flex;align-items:center;gap:14px;margin:0 0 8px}
+.row .n{flex:none;width:160px;line-height:1.5;color:var(--soft)}
+.phone .row{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:12px}.phone .row .n{width:auto}
+/* the link itself: lavender text with a thin underline, an arrow, and two small buttons */
+.lk{display:inline-flex;align-items:center;gap:3px;max-width:100%;vertical-align:bottom}
+.lk a{display:inline-flex;align-items:center;gap:6px;min-width:0;color:var(--acc);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(180,162,245,.4)}
+.lk a:hover{border-bottom-color:var(--acc)}
+.lk a span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lk a svg{flex:none}
+.ib{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:var(--faint);flex:none}.ib:hover{background:rgba(180,162,245,.2);color:var(--acc)}.ib.done{color:var(--ok)}
+.row .lk{flex:0 1 auto}
+.cd{padding:1px 8px;border:1px solid rgba(180,162,245,.3);border-radius:8px;background:rgba(180,162,245,.13);font:500 13.5px var(--mono);color:#e4dffa;overflow-wrap:anywhere}
+/* editor mock */
+.ed{background:var(--surface);border:1px solid var(--bs);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.7}
+.ed mark{background:rgba(180,162,245,.35);color:#fff;border-radius:3px;padding:0 1px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--bs);border-radius:12px;background:var(--surface);font-weight:600;font-size:14px}
+.btn.on{border-color:var(--acc);color:var(--acc)}
+.bub{position:absolute;bottom:calc(100% + 8px);z-index:2;display:flex;gap:2px;padding:4px;background:var(--raised);border:1px solid var(--bs);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.bub button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.bub button.on{background:rgba(180,162,245,.2);color:var(--acc)}
+.bub::after{content:"";position:absolute;top:100%;left:26px;width:10px;height:10px;margin-top:-6px;background:var(--raised);border-right:1px solid var(--bs);border-bottom:1px solid var(--bs);transform:rotate(45deg)}
+.bub.pop2{display:block;width:min(420px,calc(100% - 28px));padding:12px;border-radius:14px}
+.bub.pop2::after{left:60px}
+.pop label,.bub label{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:var(--faint)}
+.bub .f{display:flex;gap:8px}
+.bub input{flex:1;min-height:40px;padding:0 12px;border:1px solid var(--acc);border-radius:10px;background:var(--bg);color:var(--ink);font:13.5px var(--mono);outline:none}
+.bub .go{padding:0 16px;min-height:40px;border-radius:10px;background:var(--acc);color:#1b1530;font-weight:700}
+.pop{display:none;margin-top:12px;max-width:440px;padding:12px;background:var(--raised);border:1px solid var(--bs);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.pop label{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:var(--faint)}
+.pop .f{display:flex;gap:8px}
+.pop input{flex:1;min-height:40px;padding:0 12px;border:1px solid var(--acc);border-radius:10px;background:var(--bg);color:var(--ink);font:13.5px var(--mono);outline:none}
+.pop .go{padding:0 16px;min-height:40px;border-radius:10px;background:var(--acc);color:#1b1530;font-weight:700}
+.rules{margin-top:36px;max-width:76ch;color:var(--soft)}.rules li{margin:6px 0}.rules b{color:var(--ink)}code.k{font:13px var(--mono);padding:1px 6px;border-radius:5px;background:var(--surface);border:1px solid var(--bs);color:#e4dffa}
+.note{margin-top:14px;padding:14px 18px;border:1px solid var(--bs);border-left:3px solid var(--acc);border-radius:12px;background:var(--surface);max-width:76ch;color:var(--soft)}.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Links inside a note</h1>
+  <p class="lede">Three ways to put a link in a note, and they all work together. <b>Paste an address</b> and it becomes a link. <b>Name it</b> with <code class="k">[label](address)</code>. Or use an address as the right side of a <b><code class="k">Name :: value</code></b> row. Each link has an open button and a copy button. Try them here.</p>
+
+  <h2>On the PC</h2>
+  <div class="pair">
+    <div class="src"><div class="lab">What you type</div><pre id="srcText"></pre></div>
+    <div class="out"><div class="lab">What you read</div><div id="pc"></div></div>
+  </div>
+
+  <h2>On the phone</h2>
+  <div class="pair">
+    <div class="phone"><div class="hero"><b>Project links</b></div><div class="card"><div class="sub">Edited today</div><div id="ph"></div></div></div>
+    <div style="flex:1 1 300px;max-width:52ch;color:var(--soft)">A long address stays on one line and ends in "…", like the commands. Tapping the link opens it in the phone's browser. The copy button copies the whole address.</div>
+  </div>
+
+  <h2>Select words, and a Link option appears</h2>
+  <p class="lede">No brackets to remember. <b>Select a word or a sentence</b> and a small bubble shows up right above it with <b>Link</b> (and <b>Code</b>). Tap <b>Link</b>, paste the address, press Add. The note gets <code class="k">[your words](address)</code> for you. Ctrl + K does the same on the PC. An address without https:// gets it added.</p>
+  <div class="pair">
+    <div style="flex:1 1 460px">
+      <div class="lab">1 · Select words: the bubble appears</div>
+      <div class="ed" style="position:relative;margin-top:50px">
+        <div class="bub" style="left:62px"><button type="button" class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link</button><button type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</button></div>
+        Open the <mark>Grafana board</mark> after each deploy.
+      </div>
+      <div class="lab" style="margin-top:26px">2 · Tap Link: paste the address</div>
+      <div class="ed" style="position:relative;margin-top:122px">
+        <div class="bub pop2" style="left:14px"><label>Address for "Grafana board"</label><div class="f"><input value="https://grafana.example.com/d/deploys" aria-label="Address"><button class="go" type="button">Add</button></div></div>
+        Open the <mark>Grafana board</mark> after each deploy.
+      </div>
+      <p style="margin:14px 0 0;font-size:13.5px;color:var(--faint)">On the phone, Android already shows its own copy and paste menu on a selection, so the Link and Code options appear in the bar just above the keyboard, where Mark as code is today.</p>
+    </div>
+    <div style="flex:1 1 460px">
+      <div class="lab">3 · What you get</div>
+      <div class="ed" style="font-family:var(--mono);font-size:13.5px">Open the <mark>[Grafana board](https://grafana.example.com/d/deploys)</mark> after each deploy.</div>
+      <div class="out" style="margin-top:12px;padding:14px 18px"><p class="p" style="margin:0" id="after"></p></div>
+    </div>
+  </div>
+
+  <ul class="rules">
+    <li><b>Plain address:</b> anything starting with <code class="k">https://</code> or <code class="k">http://</code> becomes a link and shows without the <code class="k">https://</code>.</li>
+    <li><b>Named link:</b> <code class="k">[label](https://…)</code> shows only the label.</li>
+    <li><b>Row:</b> <code class="k">Name :: https://…</code> shows the name on the left and the link on the right. A row whose value is not an address stays a code chip.</li>
+    <li><b>Inside code:</b> an address inside backticks or a code block stays code. It is never turned into a link.</li>
+    <li>The notes list shows the label or the address as plain words.</li>
+  </ul>
+
+  <div class="note"><b>One thing to add to the app.</b> Opening an address in the browser needs Tauri's small <b>opener</b> plugin. It is added to the Windows and Android builds, then both apps are rebuilt. Cove stays offline: it never visits the address, fetches a title or shows a preview. It only hands the address to your browser when you click.</div>
+</div>
+<script>
+const OPEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+const COPY='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const OK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const link=(label,url)=>`<span class="lk"><a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(url)}"><span>${esc(label)}</span>${OPEN}</a><button class="ib" data-t="${esc(url)}" aria-label="Copy address">${COPY}</button></span>`;
+const short=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+function inline(t){
+  return t.split(/(`[^`]+`)/).map(part=>part[0]==='`'&&part.length>2?`<code class="cd">${esc(part.slice(1,-1))}</code>`:linkify(part)).join('');
+}
+function linkify(t){
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)<]+)/g,(m,l,u,bare)=>l?link(l.replace(/&amp;/g,'&'),u.replace(/&amp;/g,'&')):link(short(bare.replace(/&amp;/g,'&')),bare.replace(/&amp;/g,'&')));
+}
+function render(lines){
+  return lines.map(l=>{
+    if(!l.trim()) return '<div style="height:8px"></div>';
+    const h=/^##\s+(.+?)\s*$/.exec(l); if(h) return `<div class="hd"><span>${esc(h[1])}</span></div>`;
+    const at=l.indexOf('::');
+    if(at>=0){const n=l.slice(0,at).trim(), v=l.slice(at+2).trim();
+      if(n&&/^https?:\/\/\S+$/.test(v)) return `<div class="row"><span class="n">${esc(n)}</span>${link(short(v),v)}</div>`;}
+    return '<p class="p">'+inline(l)+'</p>';
+  }).join('');
+}
+const NOTE=['## Project','Board :: https://github.com/acme/cove/projects/3','Staging :: https://staging.acme-internal.example.com/dashboard/overview?team=platform','Docs :: https://docs.example.com/cove','','## Notes','Open the [Grafana board](https://grafana.example.com/d/deploys) after each deploy.','Release checklist: https://wiki.example.com/releases/checklist-2026','Run `curl https://example.com/health` to test.'];
+document.getElementById('srcText').innerHTML=NOTE.map(l=>esc(l).replace(/^(##)/,'<i>$1</i>').replace(' :: ',' <i>::</i> ').replace(/(\[[^\]]+\]\([^)]+\))/g,'<i>$1</i>')).join('\n');
+document.getElementById('pc').innerHTML=render(NOTE);
+document.getElementById('ph').innerHTML=render(NOTE);
+document.getElementById('after').innerHTML=inline('Open the [Grafana board](https://grafana.example.com/d/deploys) after each deploy.');
+document.addEventListener('click',e=>{const a=e.target.closest('.lk a');if(a)e.preventDefault();const b=e.target.closest('.ib');if(!b)return;try{navigator.clipboard.writeText(b.dataset.t)}catch(_){}const o=b.innerHTML;b.classList.add('done');b.innerHTML=OK;setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1100)});
+</script>
+</body>
+</html>

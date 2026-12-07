@@ -91,6 +91,7 @@
   <div class="page">
     <h1 class:untitled={!note.title}>{note.title || 'Untitled'}</h1>
     <p class="meta">Edited {formatDay(note.updatedAt, clock.today).toLowerCase()}</p>
+
     <NoteBody body={note.body} />
   </div>
 {/if}

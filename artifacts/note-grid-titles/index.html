@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove title-only notes grid options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: the notes screen is a grid of cards that show only the title, same on PC and phone. Four ways to style a card.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans.
+   LAYOUT: heading, then each option on a PC window and a phone side by side, then the rules. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--border:#2a2736;--bs:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--acc:#b4a2f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;text-align:left}
+.band{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+h2{margin:46px 0 4px;font-size:21px;font-weight:800;color:var(--strong)}h2 em{font-style:normal;color:var(--acc);margin-right:8px}
+.lede{margin:0 0 22px;max-width:76ch;color:var(--soft)}.lede b{color:var(--ink);font-weight:600}
+.d{margin:0 0 14px;max-width:76ch;color:var(--soft);font-size:14px}
+.pair{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.win{flex:1 1 560px;background:var(--bg);border:1px solid var(--bs);border-radius:18px;padding:24px 26px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.win h3{margin:0 0 4px;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--strong)}
+.cnt{margin:0 0 18px;color:var(--soft);font-size:14px}
+.phone{width:340px;max-width:100%;background:var(--bg);border:1px solid var(--bs);border-radius:30px;padding:22px 14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.phone h3{margin:0 6px 14px;font-size:28px;font-weight:800;color:var(--strong)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.phone .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.t{font-weight:700;color:var(--strong);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
+.card{display:flex;width:100%;min-height:108px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
+.card:hover{border-color:var(--bs);background:#1c1a25}
+.phone .card{min-height:92px;border-radius:16px}
+/* A: plain */
+.A .card{align-items:flex-end;padding:16px 16px 14px}
+.A .t{font-size:16px;-webkit-line-clamp:3}
+/* B: letter badge */
+.B .card{flex-direction:column;justify-content:space-between;gap:12px;padding:14px}
+.B .b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(180,162,245,.16);color:var(--acc);font-weight:800;font-size:15px}
+.B .t{font-size:15.5px;-webkit-line-clamp:2}
+/* C: soft colour wash, one lavender-family hue per card */
+.C .card{align-items:flex-end;padding:16px;border-color:transparent;background:linear-gradient(150deg,var(--a),var(--b))}
+.C .t{font-size:16px;-webkit-line-clamp:3;color:#fff}
+/* D: accent edge and a small date */
+.D .card{flex-direction:column;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-left:3px solid var(--acc);border-radius:6px 18px 18px 6px}
+.D .t{font-size:16px;-webkit-line-clamp:2}
+.D .when{font-size:12px;color:var(--faint)}
+.rules{margin-top:40px;max-width:76ch;color:var(--soft)}.rules li{margin:6px 0}.rules b{color:var(--ink)}
+.note{margin-top:14px;padding:14px 18px;border:1px solid var(--bs);border-left:3px solid var(--acc);border-radius:12px;background:var(--surface);max-width:76ch;color:var(--soft)}.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Notes grid, titles only</h1>
+  <p class="lede">The Notes screen is a <b>grid of cards that show only the title</b>. No pictures, no description, the same on PC and phone. Four ways to style a card. Each is shown on a PC window and on a phone. Tell me the letter you like.</p>
+  <div id="out"></div>
+  <ul class="rules">
+    <li><b>PC:</b> as many cards across as fit, about four on a wide window. <b>Phone:</b> two across.</li>
+    <li><b>Long titles</b> stop after two or three lines and end in "…". Opening the note shows the full title.</li>
+    <li>Newest edited note first, as now.</li>
+  </ul>
+  <div class="note"><b>Pictures.</b> This replaces the picture grid, so the picture picker and the icon set would be taken out of the app. Tell me if you want to keep uploads for anything.</div>
+</div>
+<script>
+const NOTES=['Servers','Docker commands','Keys and logins','Release checklist for the March deploy and the follow-up','Ideas','SSH cheatsheet','Meeting notes','Shopping'];
+const WASH=[['#3a2f66','#241d42'],['#2c3a66','#1b2342'],['#4a2f66','#2e1d42'],['#2f4f66','#1d3042'],['#5a3a66','#38233f'],['#2f5a66','#1d383f']];
+const when=['Today','Today','Yesterday','2 days ago','Last week','Last week','Mar 4','Mar 1'];
+function card(o,n,i){
+  const t=`<span class="t">${n}</span>`;
+  if(o==='B')return `<li><button class="card" type="button"><span class="b">${n[0].toUpperCase()}</span>${t}</button></li>`;
+  if(o==='C'){const w=WASH[i%WASH.length];return `<li><button class="card" type="button" style="--a:${w[0]};--b:${w[1]}">${t}</button></li>`}
+  if(o==='D')return `<li><button class="card" type="button">${t}<span class="when">${when[i]}</span></button></li>`;
+  return `<li><button class="card" type="button">${t}</button></li>`;
+}
+const TITLES={A:['Plain cards','Just the title, bottom-left, on the same dark card the app uses now. Quietest option.'],
+B:['Letter badge','A small lavender badge with the first letter, then the title. Gives each card a little shape without any picture.'],
+C:['Colour wash','Each card gets a soft lavender-family tint, cycling through six shades, with the title in white. Livelier, easy to tell cards apart.'],
+D:['Accent edge and date','A lavender edge on the left, the title, and a small "edited" date at the bottom. Keeps the date from the old list.']};
+document.getElementById('out').innerHTML=['A','B','C','D'].map(o=>{
+  const pc=NOTES.slice(0,8).map((n,i)=>card(o,n,i)).join(''), ph=NOTES.slice(0,6).map((n,i)=>card(o,n,i)).join('');
+  return `<h2><em>${o}</em>${TITLES[o][0]}</h2><p class="d">${TITLES[o][1]}</p><div class="pair ${o}"><div class="win"><h3>Notes</h3><p class="cnt">8 notes</p><ul class="grid">${pc}</ul></div><div class="phone"><h3>Notes</h3><ul class="grid">${ph}</ul></div></div>`;
+}).join('');
+</script>
+</body>
+</html>

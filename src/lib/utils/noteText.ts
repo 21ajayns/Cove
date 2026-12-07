@@ -4,6 +4,7 @@
  *   ```fenced```     marks a code block (the fences sit on their own lines)
  *   ## Title         a heading line
  *   Name :: value    a row: the name on the left, the text or command on the right
+ *   https://x.com    an address becomes a link; [label](https://x.com) names it
  * These helpers read and edit that format. They know nothing about the screen.
  */
 
@@ -12,10 +13,34 @@ export type Segment = { kind: 'text'; text: string } | { kind: 'code'; text: str
 export interface InlinePart {
   code: boolean;
   text: string;
+  /** Set when the part is a link: text is the label shown. */
+  url?: string;
 }
 
 const BLOCK = /```[^\S\n]*\n?([\s\S]*?)\n?```/g;
 const INLINE = /`([^`\n]+)`/g;
+// In order: `code`, [label](address), a bare address. Code comes first so an address inside it stays code.
+const INLINE_ALL = /`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s`<>\]]+)/g;
+const ADDRESS = /^https?:\/\/\S+$/i;
+const NAMED_LINK = /^\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)$/;
+const LINK_MARK = /\[([^\]\n]+)\]\(https?:\/\/[^)\s]+\)/g;
+
+/** An address without https:// and a closing slash, for showing as the link text. */
+export function shortUrl(url: string): string {
+  return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+}
+
+/**
+ * Turns what someone typed into an address, or null if it is not a web address.
+ * "example.com" becomes https://example.com. Brackets are made safe.
+ */
+export function normalizeUrl(input: string): string | null {
+  let url = input.trim();
+  if (!url || /\s/.test(url)) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url;
+  if (!/^https?:\/\/[^/?#]+/i.test(url)) return null;
+  return url.replace(/\(/g, '%28').replace(/\)/g, '%29');
+}
 
 /** Splits a note into plain text and fenced code blocks. */
 export function splitBlocks(body: string): Segment[] {
@@ -31,15 +56,25 @@ export function splitBlocks(body: string): Segment[] {
   return out;
 }
 
-/** Splits one line into plain text and inline code. */
+/** Splits one line into plain text, inline code and links. */
 export function splitInline(line: string): InlinePart[] {
   const out: InlinePart[] = [];
   let last = 0;
-  for (const match of line.matchAll(INLINE)) {
+  for (const match of line.matchAll(INLINE_ALL)) {
     const start = match.index;
+    let length = match[0].length;
     if (start > last) out.push({ code: false, text: line.slice(last, start) });
-    out.push({ code: true, text: match[1] });
-    last = start + match[0].length;
+    if (match[1] !== undefined) {
+      out.push({ code: true, text: match[1] });
+    } else if (match[2] !== undefined) {
+      out.push({ code: false, text: match[2], url: match[3] });
+    } else {
+      // A full stop or comma right after an address belongs to the sentence, not the address.
+      const address = match[4].replace(/[.,;:!?]+$/, '');
+      length = address.length;
+      out.push({ code: false, text: shortUrl(address), url: address });
+    }
+    last = start + length;
   }
   if (last < line.length) out.push({ code: false, text: line.slice(last) });
   return out;
@@ -48,7 +83,7 @@ export function splitInline(line: string): InlinePart[] {
 export type Line =
   | { kind: 'gap' }
   | { kind: 'heading'; text: string }
-  | { kind: 'row'; name: string; value: string }
+  | { kind: 'row'; name: string; value: string; url?: string }
   | { kind: 'text'; text: string };
 
 const HEADING = /^##\s+(.+?)\s*$/;
@@ -69,7 +104,12 @@ export function parseLines(text: string): Line[] {
       const at = line.indexOf('::');
       const name = at < 0 ? '' : line.slice(0, at).trim();
       const value = at < 0 ? '' : line.slice(at + 2).trim();
-      if (name && value) return { kind: 'row', name, value: value.replace(/^`(.+)`$/, '$1') };
+      if (name && value) {
+        if (ADDRESS.test(value)) return { kind: 'row', name, value: shortUrl(value), url: value };
+        const named = NAMED_LINK.exec(value);
+        if (named) return { kind: 'row', name, value: named[1], url: named[2] };
+        return { kind: 'row', name, value: value.replace(/^`(.+)`$/, '$1') };
+      }
       return { kind: 'text', text: line };
     });
 }
@@ -79,6 +119,7 @@ export function snippet(body: string): string {
   return body
     .replace(/```[^\S\n]*\n?/g, '')
     .replace(/`/g, '')
+    .replace(LINK_MARK, '$1')
     .split('\n')
     .map((line) =>
       line
@@ -156,4 +197,21 @@ export function toggleCode(value: string, start: number, end: number): Edit {
     return replace('```\n' + selected.replace(/^\n+|\n+$/g, '') + '\n```');
   }
   return replace('`' + selected + '`');
+}
+
+/**
+ * Turns the selected words into a link: [words](address).
+ * Returns null if the address is not a web address.
+ */
+export function makeLink(value: string, start: number, end: number, address: string): Edit | null {
+  const url = normalizeUrl(address);
+  if (!url) return null;
+  const label = value.slice(start, end).replace(/[[\]]/g, '').trim();
+  const text = `[${label || shortUrl(url)}](${url})`;
+  const caret = start + text.length;
+  return {
+    value: value.slice(0, start) + text + value.slice(end),
+    selectionStart: caret,
+    selectionEnd: caret,
+  };
 }

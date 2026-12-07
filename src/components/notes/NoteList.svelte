@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { clock } from '../../lib/stores/clock.svelte';
   import { layout } from '../../lib/stores/layout.svelte';
   import { notes } from '../../lib/stores/notes.svelte';
-  import { formatDay } from '../../lib/utils/dates';
-  import { snippet } from '../../lib/utils/noteText';
   import Icon from '../icons/Icon.svelte';
 
   const count = $derived(notes.list.length);
+
+  /** Each note keeps its own tint, from its id, so a card does not change colour when the order changes. */
+  function wash(id: string): number {
+    let sum = 0;
+    for (const char of id) sum = (sum + char.charCodeAt(0)) % 6;
+    return sum;
+  }
 </script>
 
 {#if !layout.compact}
@@ -27,18 +31,11 @@
     No notes yet. {layout.compact ? 'Tap + to write one.' : 'Press New note to write one.'}
   </p>
 {:else}
-  <ul class="list">
+  <ul class="grid">
     {#each notes.list as note (note.id)}
-      {@const preview = snippet(note.body)}
       <li>
-        <button class="card" type="button" onclick={() => notes.open(note)}>
-          <span class="text">
-            <span class="title" class:untitled={!note.title}>{note.title || 'Untitled'}</span>
-            {#if preview}<span class="preview">{preview}</span>{/if}
-            <span class="when under">{formatDay(note.updatedAt, clock.today)}</span>
-          </span>
-          <span class="when beside">{formatDay(note.updatedAt, clock.today)}</span>
-          <span class="go"><Icon name="chevron-right" size={18} /></span>
+        <button class="card w{wash(note.id)}" type="button" onclick={() => notes.open(note)}>
+          <span class="title" class:untitled={!note.title}>{note.title || 'Untitled'}</span>
         </button>
       </li>
     {/each}
@@ -94,115 +91,95 @@
     background: var(--accent-hover);
   }
 
-  .list {
+  /* A grid of cards that show only the title, each with a soft tint. */
+  .grid {
     flex: 1;
     min-height: 0;
     margin: 0 -4px;
-    padding: 0 4px 4px;
+    padding: 4px 4px 4px;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-auto-rows: min-content;
+    gap: 14px;
     overflow-y: auto;
   }
 
   .card {
     width: 100%;
-    min-height: 96px;
+    min-height: 108px;
     display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 18px 16px 22px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
+    align-items: flex-end;
+    padding: 16px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: linear-gradient(150deg, var(--from), var(--to));
     text-align: left;
   }
 
   .card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
 
-  .text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+  .w0 {
+    --from: #3a2f66;
+    --to: #241d42;
+  }
+
+  .w1 {
+    --from: #2c3a66;
+    --to: #1b2342;
+  }
+
+  .w2 {
+    --from: #4a2f66;
+    --to: #2e1d42;
+  }
+
+  .w3 {
+    --from: #2f4f66;
+    --to: #1d3042;
+  }
+
+  .w4 {
+    --from: #5a3a66;
+    --to: #38233f;
+  }
+
+  .w5 {
+    --from: #2f5a66;
+    --to: #1d383f;
   }
 
   .title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text-strong);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
   }
 
   .untitled {
     font-weight: 500;
-    color: var(--text-faint);
-  }
-
-  /* The first two lines of the note. */
-  .preview {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
-
-  .when {
-    flex-shrink: 0;
-    font-size: 12.5px;
-    color: var(--text-faint);
-  }
-
-  .go {
-    flex-shrink: 0;
-    display: flex;
-    color: var(--text-faint);
-  }
-
-  /* The date sits beside the card on a wide screen and under the preview on a phone. */
-  .under {
-    display: none;
+    opacity: 0.7;
   }
 
   @media (max-width: 760px) {
-    .list {
-      margin: 0 -4px;
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       padding-bottom: 92px;
-      gap: 9px;
     }
 
     .card {
       min-height: 92px;
-      gap: 10px;
-      padding: 14px 12px 14px 16px;
-    }
-
-    .title {
-      font-size: 16.5px;
-    }
-
-    .preview {
-      font-size: 13.5px;
-    }
-
-    .under {
-      display: block;
-    }
-
-    .beside {
-      display: none;
+      padding: 14px;
+      border-radius: 16px;
     }
   }
 

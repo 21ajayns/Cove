@@ -1,5 +1,7 @@
 <script lang="ts">
   import { parseLines, splitBlocks, splitInline } from '../../lib/utils/noteText';
+  import { openLink } from '../../lib/utils/openLink';
+  import Icon from '../icons/Icon.svelte';
   import CopyButton from './CopyButton.svelte';
 
   /** A note's text, with code marks shown as code and a copy button beside each piece. */
@@ -7,6 +9,21 @@
 
   const segments = $derived(splitBlocks(body));
 </script>
+
+{#snippet link(label: string, url: string)}
+  <span class="lk">
+    <a
+      href={url}
+      title={url}
+      onclick={(event) => {
+        event.preventDefault();
+        openLink(url);
+      }}
+    >
+      <span>{label}</span><Icon name="external" size={14} />
+    </a><CopyButton text={url} />
+  </span>
+{/snippet}
 
 <div class="body">
   {#each segments as segment}
@@ -27,14 +44,20 @@
         {:else if line.kind === 'row'}
           <div class="row">
             <span class="name">{line.name}</span>
-            <span class="chip">
-              <code title={line.value}>{line.value}</code><CopyButton text={line.value} />
-            </span>
+            {#if line.url}
+              {@render link(line.value, line.url)}
+            {:else}
+              <span class="chip">
+                <code title={line.value}>{line.value}</code><CopyButton text={line.value} />
+              </span>
+            {/if}
           </div>
         {:else}
           <p>
             {#each splitInline(line.text) as part}
-              {#if part.code}
+              {#if part.url}
+                {@render link(part.text, part.url)}
+              {:else if part.code}
                 <span class="chip"><code>{part.text}</code><CopyButton text={part.text} /></span>
               {:else}
                 {part.text}
@@ -141,6 +164,44 @@
     color: var(--code-text);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  /* A link: lavender words with a thin line under them, an arrow, and a copy button. */
+  .lk {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    max-width: 100%;
+    vertical-align: bottom;
+  }
+
+  .lk a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lk a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .lk a span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .lk a :global(svg) {
+    flex: none;
+  }
+
+  .row .lk {
+    min-width: 0;
   }
 
   .block {

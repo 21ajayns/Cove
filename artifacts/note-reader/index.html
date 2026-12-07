@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove opened note options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: the same opened note in four designs. A is how it looks now.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans, mono for code.
+   LAYOUT: short heading, then four 340 px phones that wrap, each with a caption. Tap Copy to try it. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--code:#0e0d14;--border:#2a2736;--border-strong:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--accent:#b4a2f5;--accent-ink:#17122b;--red:#f0605d;--mono:ui-monospace,'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none;background:none;padding:0}
+.band{max-width:1500px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1.page{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+.lede{margin:0 0 30px;max-width:74ch;color:var(--soft)}.lede b{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:34px 26px}
+figure{margin:0;width:340px;max-width:100%}
+figcaption{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--soft)}
+figcaption b{display:block;margin-bottom:2px;color:var(--ink);font-size:14.5px}figcaption b em{font-style:normal;color:var(--accent);margin-right:6px}
+
+.phone{position:relative;width:340px;max-width:100%;height:700px;background:var(--bg);border:1px solid var(--border-strong);border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.status{flex:none;display:flex;justify-content:space-between;padding:8px 22px 0;height:30px;font-size:12px;font-weight:600;position:relative;z-index:5}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.gesture{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:#d8d5e6;opacity:.7;z-index:6}
+.ib{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--ink)}
+.ib:active{background:#211e2b}.ib.red{color:var(--red)}
+svg{display:block}
+.meta{font-size:12.5px;color:var(--faint)}
+
+/* shared body text */
+.txt p{margin:0 0 14px;color:#d8d5e6}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:1px 2px 1px 8px;border-radius:9px;background:rgba(180,162,245,.14);vertical-align:middle}
+.chip code{font-family:var(--mono);font-size:.86em;color:var(--accent)}
+.cp{display:grid;place-items:center;width:30px;height:28px;border-radius:8px;color:var(--soft)}
+.cp.done{color:#7be0a3}
+.block{margin:0 0 16px;border-radius:14px;overflow:hidden;background:var(--code);border:1px solid var(--border)}
+.block .bar{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 14px;font-size:12px;font-weight:600;color:var(--faint);border-bottom:1px solid var(--border)}
+.block .bar button{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:8px;color:var(--soft);font-size:12.5px;font-weight:600}
+.block .bar button.done{color:#7be0a3}
+.block pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.6 var(--mono);color:#e4dffa}
+
+/* A now */
+.a-bar{display:flex;align-items:center;height:56px;padding:0 8px}.a-bar .sp{flex:1}
+.a-page{padding:4px 18px 40px}
+.a-page h1{margin:6px 0 4px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--strong)}.a-page .meta{margin-bottom:18px}
+
+/* B hero */
+.b-hero{position:relative;flex:none;height:210px}
+.b-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.b-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,25,.55) 0%,rgba(18,17,25,0) 30%,rgba(18,17,25,.75) 72%,var(--bg) 100%)}
+.b-top{position:absolute;left:10px;right:10px;top:38px;z-index:2;display:flex;align-items:center;gap:8px}.b-top .sp{flex:1}
+.b-top .ib{width:42px;height:42px;background:rgba(18,17,25,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.b-title{position:absolute;left:18px;right:18px;bottom:8px;z-index:2}
+.b-title h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--strong)}
+.b-title .tag{display:inline-block;padding:2px 10px;border-radius:12px;background:rgba(180,162,245,.2);border:1px solid rgba(180,162,245,.4);font-size:12px;font-weight:600;color:var(--ink)}
+.b-page{padding:6px 18px 40px}
+.b-page .block{border-left:3px solid var(--accent)}
+
+/* C card + thumb bar */
+.c-top{display:flex;align-items:center;height:52px;padding:0 8px;flex:none}
+.c-top .lab{font-size:14px;font-weight:600;color:var(--soft)}
+.c-card{margin:2px 14px 110px;padding:20px 18px 8px;border-radius:22px;background:var(--surface);border:1px solid var(--border)}
+.c-card h1{margin:0 0 8px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--strong)}
+.c-card .rule{width:44px;height:4px;border-radius:2px;background:var(--accent);margin:0 0 10px}
+.c-card .meta{margin-bottom:18px}
+.c-dock{position:absolute;left:24px;right:24px;bottom:26px;z-index:4;display:flex;gap:8px;padding:8px;border-radius:26px;background:rgba(31,28,40,.92);border:1px solid var(--border-strong);box-shadow:0 12px 30px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.c-dock button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:20px;font-size:14px;font-weight:700;color:var(--ink)}
+.c-dock .edit{background:var(--accent);color:var(--accent-ink)}.c-dock .del{color:var(--red)}
+
+/* D focus reader */
+.d-top{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px;flex:none}
+.d-page{padding:6px 22px 120px}
+.d-page .mark{width:36px;height:5px;border-radius:3px;background:var(--accent);margin:0 0 14px}
+.d-page h1{margin:0 0 8px;font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.12;color:var(--strong)}
+.d-page .meta{margin-bottom:22px}
+.d-page .txt p{font-size:16.5px;line-height:1.7}
+.d-page .block{background:#0b0a10;border-radius:16px}
+.d-page .block .bar{border-bottom:none;padding:6px 6px 0 14px}
+.d-page .dots{display:flex;gap:5px}.d-page .dots i{width:9px;height:9px;border-radius:50%;background:#2d2a3a}
+.d-page .dots i:first-child{background:var(--accent)}
+.d-fab{position:absolute;right:18px;bottom:30px;z-index:4;display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.fadeb{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:3}
+
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,10px);padding:7px 16px;border-radius:18px;background:#e9e5fb;color:#17122b;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/></symbol>
+</svg>
+<main class="band">
+  <h1 class="page">Cove opened note options</h1>
+  <p class="lede">The same note, opened, in four designs. <b>A is how it looks now.</b> Scroll inside a phone to read the whole note and tap the copy buttons to try them. Reply with a letter, or mix ("B's top, C's bottom bar").</p>
+  <div class="row" id="row"></div>
+</main>
+<script>
+const ic=(id,s=22)=>`<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
+const body=(copyLabel=true)=>`<div class="txt">
+<p>Undo the last commit but keep my changes:</p>
+<div class="block"><div class="bar"><span>Code</span><button data-copy>${ic('copy',16)}<span>Copy</span></button></div><pre><code>git reset --soft HEAD~1</code></pre></div>
+<p>See what changed in one file: <span class="chip"><code>git diff --stat src/App.svelte</code><button class="cp" data-copy aria-label="Copy">${ic('copy',16)}</button></span></p>
+<p>Tidy up a branch before merging:</p>
+<div class="block"><div class="bar"><span>Code</span><button data-copy>${ic('copy',16)}<span>Copy</span></button></div><pre><code>git fetch origin
+git rebase origin/main
+git push --force-with-lease</code></pre></div>
+<p>Throw away everything that is not committed (careful!):</p>
+<div class="block"><div class="bar"><span>Code</span><button data-copy>${ic('copy',16)}<span>Copy</span></button></div><pre><code>git reset --hard HEAD</code></pre></div></div>`;
+const st='<div class="status"><span>9:41</span><span>● ● ▮</span></div>';
+const ges='<i class="gesture"></i><div class="toast">Copied</div>';
+const T='Git commands I forget', M='Edited yesterday';
+const frames=[
+ ['A','Now','Back, Edit and Delete in a plain top bar, title and text underneath. Clean, but a bit flat.',
+  `<div class="phone">${st}<div class="a-bar"><button class="ib">${ic('back',24)}</button><span class="sp"></span><button class="ib">${ic('edit')}</button><button class="ib red">${ic('trash')}</button></div><div class="scroll"><div class="a-page"><h1>${T}</h1><div class="meta">${M}</div>${body()}</div></div>${ges}</div>`],
+ ['B','Picture header','The reading-nook picture fades in behind the title, with round glass buttons floating on it. Matches the Notes banner, feels like a book cover.',
+  `<div class="phone">${st}<div class="scroll" style="margin-top:-30px"><div class="b-hero"><img src="reading-nook.jpg" alt=""><div class="b-top"><button class="ib">${ic('back',22)}</button><span class="sp"></span><button class="ib">${ic('edit',20)}</button><button class="ib" style="color:var(--red)">${ic('trash',20)}</button></div><div class="b-title"><h1>${T}</h1><span class="tag">${M}</span></div></div><div class="b-page">${body()}</div></div>${ges}</div>`],
+ ['C','Card + thumb bar','The note sits on a soft card, and Edit and Delete move to a floating bar at the bottom where your thumb already is. The top keeps just Back.',
+  `<div class="phone">${st}<div class="c-top"><button class="ib">${ic('back',24)}</button><span class="lab">Notes</span></div><div class="scroll"><div class="c-card"><h1>${T}</h1><div class="rule"></div><div class="meta">${M}</div>${body()}</div></div><div class="fadeb"></div><div class="c-dock"><button class="edit">${ic('edit',20)}Edit</button><button class="del">${ic('trash',20)}Delete</button></div>${ges}</div>`],
+ ['D','Focus reader','Big title with an accent mark, larger relaxed text, code blocks styled like a terminal. One round Edit button in the corner and Delete tucked in a menu. Best for actually reading.',
+  `<div class="phone">${st}<div class="d-top"><button class="ib">${ic('back',24)}</button><button class="ib">${ic('more',22)}</button></div><div class="scroll"><div class="d-page"><div class="mark"></div><h1>${T}</h1><div class="meta">${M} · 3 code snippets</div>${body()}</div></div><div class="fadeb"></div><button class="d-fab" aria-label="Edit">${ic('edit',26)}</button>${ges}</div>`]
+];
+document.getElementById('row').innerHTML=frames.map(f=>`<figure>${f[3]}<figcaption><b><em>${f[0]}</em>${f[1]}</b>${f[2]}</figcaption></figure>`).join('');
+// D: terminal dots in code bars
+document.querySelectorAll('.d-page .block .bar > span').forEach(s=>{s.outerHTML='<span class="dots"><i></i><i></i><i></i></span>'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const lab=b.querySelector('span');const old=lab&&lab.textContent;b.classList.add('done');if(lab)lab.textContent='Copied';const t=b.closest('.phone').querySelector('.toast');t.classList.add('on');setTimeout(()=>{b.classList.remove('done');if(lab)lab.textContent=old;t.classList.remove('on')},1200)});
+</script>
+</body>
+</html>

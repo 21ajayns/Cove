@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Option B — Sidebar and smart lists</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 960px; height: 640px; box-sizing: border-box; display: flex; background: #1A1D23; font-family: Inter, system-ui, sans-serif; color: #E8EAED">
+
+<nav style="width: 228px; flex-shrink: 0; background: #14161B; border-right: 1px solid #262A31; display: flex; flex-direction: column; gap: 4px; padding: 20px 12px; box-sizing: border-box">
+<div style="font-size: 18px; font-weight: 700; padding: 0 10px 12px; letter-spacing: -0.01em">Cove</div>
+<label style="display: flex; align-items: center; gap: 8px; background: #1F2229; border: 1px solid #2B2F37; border-radius: 8px; padding: 0 10px; height: 36px; margin-bottom: 10px">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#9AA0AA" stroke-width="1.4"></circle><path d="M9.5 9.5L12.5 12.5" stroke="#9AA0AA" stroke-width="1.4" stroke-linecap="round"></path></svg>
+<input placeholder="Search" aria-label="Search tasks" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font: inherit; font-size: 13px; color: #E8EAED">
+</label>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 9l2-6h8l2 6v4H2z M2 9h4l1 2h2l1-2h4" fill="none" stroke="#9AA0AA" stroke-width="1.4" stroke-linejoin="round"></path></svg><span style="flex: 1; text-align: left">Inbox</span><span style="font-size: 12px; color: #9AA0AA">6</span></button>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: #262B35; color: #FFFFFF; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="#8FA8FF" stroke-width="1.5"></circle><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" stroke="#8FA8FF" stroke-width="1.4" stroke-linecap="round"></path></svg><span style="flex: 1; text-align: left">Today</span><span style="font-size: 12px; color: #C9CDD3">4</span></button>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#9AA0AA" stroke-width="1.4"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="#9AA0AA" stroke-width="1.4" stroke-linecap="round"></path></svg><span style="flex: 1; text-align: left">Upcoming</span><span style="font-size: 12px; color: #9AA0AA">3</span></button>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#9AA0AA" stroke-width="1.4"></circle><path d="M5.5 8.2l1.8 1.8 3.3-3.6" fill="none" stroke="#9AA0AA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="flex: 1; text-align: left">Completed</span></button>
+
+<p style="margin: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA0AA">Lists</p>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8FA8FF"></span><span style="flex: 1; text-align: left">Personal</span><span style="font-size: 12px; color: #9AA0AA">4</span></button>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F0A35E"></span><span style="flex: 1; text-align: left">Work</span><span style="font-size: 12px; color: #9AA0AA">2</span></button>
+
+<div style="flex: 1"></div>
+<button style="display: flex; align-items: center; gap: 10px; border: none; background: none; color: #C9CDD3; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px; border-top: 1px solid #262A31"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h6l3 3v10H4z M10 1.5v3h3M6.5 8h4M6.5 11h4" fill="none" stroke="#9AA0AA" stroke-width="1.4" stroke-linejoin="round"></path></svg><span style="flex: 1; text-align: left">Notes</span></button>
+</nav>
+
+<main style="flex: 1; min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Today</h1>
+<p style="margin: 4px 0 0; font-size: 13px; color: #9AA0AA">Saturday, 5 December</p>
+</div>
+<button style="display: flex; align-items: center; gap: 8px; border: none; background: #8FA8FF; color: #10131A; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="#10131A" stroke-width="1.8" stroke-linecap="round"></path></svg>New task</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 14px; align-items: flex-start; background: #20242C; border: 1px solid #2B2F37; border-radius: 12px; padding: 12px 16px">
+<button aria-label="Mark complete" style="border: none; background: none; padding: 0; width: 22px; height: 22px; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#F07878" stroke-width="1.6"></circle></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px">Reply to the landlord about the lease</span>
+<div style="display: flex; gap: 8px; font-size: 12px; color: #9AA0AA"><span style="color: #F07878">Yesterday</span><span>·</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8FA8FF"></span>Personal</span></div>
+</div>
+<span style="font-size: 11px; font-weight: 600; color: #F07878; background: #3A2326; border-radius: 6px; padding: 3px 8px">High</span>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; background: #20242C; border: 1px solid #2B2F37; border-radius: 12px; padding: 12px 16px">
+<button aria-label="Mark complete" style="border: none; background: none; padding: 0; width: 22px; height: 22px; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#F0A35E" stroke-width="1.6"></circle></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px">Send the weekly report</span>
+<div style="display: flex; gap: 8px; font-size: 12px; color: #9AA0AA"><span>Today</span><span>·</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #F0A35E"></span>Work</span></div>
+</div>
+<span style="font-size: 11px; font-weight: 600; color: #F0A35E; background: #3A2E22; border-radius: 6px; padding: 3px 8px">Medium</span>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; background: #20242C; border: 1px solid #2B2F37; border-radius: 12px; padding: 12px 16px">
+<button aria-label="Mark complete" style="border: none; background: none; padding: 0; width: 22px; height: 22px; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#7D838E" stroke-width="1.6"></circle></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px">Buy groceries for the week</span>
+<div style="display: flex; gap: 8px; font-size: 12px; color: #9AA0AA"><span>Today</span><span>·</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8FA8FF"></span>Personal</span><span>·</span><span>2 of 5 items</span></div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; background: #20242C; border: 1px solid #2B2F37; border-radius: 12px; padding: 12px 16px">
+<button aria-label="Mark complete" style="border: none; background: none; padding: 0; width: 22px; height: 22px; margin-top: 1px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#7D838E" stroke-width="1.6"></circle></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px">30 minute walk</span>
+<div style="display: flex; gap: 8px; font-size: 12px; color: #9AA0AA"><span>Today</span><span>·</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8FA8FF"></span>Personal</span></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove UI polish options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: four parts of the phone app, each with three ways to polish it. A is always what the app looks like today.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans.
+   LAYOUT: short heading, then four numbered groups; each group is a row of three phone cut-outs with a caption. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--muted:#15141c;--raised:#1f1c28;--hover:#211e2b;--border:#2a2736;--border-strong:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--accent:#b4a2f5;--accent-ink:#17122b;--red:#f0605d;--red-bg:#26171d;--red-line:#3e2530;--blue:#5b9bfa;--orange:#f59e4b;--amber:#f5b14b;--ring:#757088}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.band{max-width:1280px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+.lede{margin:0 0 8px;max-width:72ch;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:600}
+section{margin-top:52px}
+h2{display:flex;align-items:baseline;gap:12px;margin:0 0 4px;font-size:22px;font-weight:700;color:var(--strong)}
+h2 span{font-size:14px;font-weight:700;color:var(--accent)}
+.sub{margin:0 0 22px;max-width:70ch;color:var(--soft);font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:30px 26px}
+figure{margin:0;width:340px;max-width:100%}
+figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--soft)}
+figcaption b{display:block;margin-bottom:1px;color:var(--ink);font-size:14.5px}
+figcaption b em{font-style:normal;color:var(--accent);margin-right:6px}
+
+/* phone cut-out */
+.cut{position:relative;width:340px;max-width:100%;background:var(--bg);border:1px solid var(--border-strong);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.cut.top{height:430px}.cut.bot{height:360px;justify-content:flex-end}.cut.mid{height:430px}
+.pad{padding:0 14px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+
+/* task rows, shared */
+.list{display:flex;flex-direction:column;gap:9px;list-style:none;margin:0;padding:0 14px}
+.item{display:flex;align-items:center;gap:4px;padding:0 2px 0 4px}
+.item .txt{flex:1;display:flex;flex-direction:column;gap:1px;padding:9px 0;font-weight:600;font-size:15px;line-height:1.35}
+.due{font-size:12px;font-weight:500;color:var(--faint)}
+.due.today{color:var(--amber)}.due.soon{color:var(--accent)}
+.tap{flex:none;width:44px;height:48px;display:grid;place-items:center;border:none;background:none;padding:0}
+.check rect.ring{fill:none;stroke:var(--ring);stroke-width:2}
+.check .fill{fill:var(--accent)}.check .mark{fill:none;stroke:var(--accent-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.item.done .txt span:first-child{color:var(--faint);text-decoration:line-through}
+.pri{display:grid;place-items:center;width:40px}
+
+/* 1A cards (now) */
+.ta .item{min-height:58px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.ta .item.urgent{background:var(--red-bg);border-color:var(--red-line)}
+.ta .item.done{background:var(--muted);border-color:#23202e}
+/* 1B open rows */
+.tb{gap:0}
+.tb .item{min-height:66px;border-bottom:1px solid var(--border);padding-left:0}
+.tb .txt{font-size:16px}
+.tb .item.urgent{box-shadow:inset 3px 0 0 var(--red);background:linear-gradient(90deg,rgba(240,96,93,.12),transparent 70%)}
+.tb .item.urgent .check{margin-left:6px}
+/* 1C soft cards with a colour edge */
+.tc .item{position:relative;min-height:62px;padding-left:10px;background:var(--raised);border-radius:18px;overflow:hidden}
+.tc .item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 3px 3px 0;background:var(--p)}
+.tc .item.done{opacity:.5}
+.tc .item.done::before{background:var(--ring)}
+
+/* headers */
+.banner{position:relative;height:118px;margin:10px 14px 12px;border-radius:18px;overflow:hidden;border:1px solid var(--border)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,25,.05) 25%,rgba(18,17,25,.82) 100%)}
+.banner .t{position:absolute;left:16px;right:16px;bottom:11px;z-index:1}
+.banner h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--strong)}
+.banner p{margin:2px 0 0;font-size:12.5px;color:#cfcbe0}
+.sum{margin:0 14px 12px;font-size:12.5px;color:var(--soft);display:flex;justify-content:space-between}
+.sum b{color:var(--ink);font-weight:600}
+.track{height:6px;margin:0 14px 12px;border-radius:3px;background:#24202f;overflow:hidden}.track i{display:block;height:100%;width:20%;background:var(--accent);border-radius:3px}
+/* 2B big title */
+.hb{display:flex;align-items:center;gap:14px;padding:22px 18px 14px}
+.hb .tt{flex:1}
+.hb h3{margin:0;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--strong)}
+.hb p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.ring{position:relative;flex:none;width:58px;height:58px}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 60%;display:block;border:3px solid var(--bg)}
+.ring svg{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.5}
+/* 2C hero */
+.hero{position:relative;height:196px;flex:none}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,25,.25) 0%,rgba(18,17,25,0) 30%,rgba(18,17,25,.85) 80%,var(--bg) 100%)}
+.hero .t{position:absolute;left:18px;right:18px;bottom:14px;z-index:1}
+.hero h3{margin:0;font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--strong)}
+.chips{display:flex;gap:8px;margin-top:8px}
+.chip{padding:3px 10px;border-radius:12px;background:rgba(18,17,25,.6);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:600;color:var(--ink);backdrop-filter:blur(6px)}
+.chip.a{background:rgba(180,162,245,.28);border-color:rgba(180,162,245,.5)}
+
+/* nav + add button */
+.stage{flex:1;min-height:0;position:relative;padding:12px 14px 0;overflow:hidden}
+.ghost{display:flex;flex-direction:column;gap:9px}
+.ghost i{display:block;height:56px;border-radius:13px;background:var(--surface);border:1px solid var(--border)}
+.nav{flex:none;display:flex;height:66px;background:var(--surface);border-top:1px solid var(--border)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;font-size:12px;font-weight:600;color:var(--faint)}
+.nav .pill{display:grid;place-items:center;width:58px;height:30px;border-radius:15px}
+.nav [aria-current=page]{color:var(--ink)}
+.nav [aria-current=page] .pill{background:rgba(180,162,245,.22);color:var(--accent)}
+.fab{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:58px;height:58px;border:none;border-radius:18px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.gest{flex:none;height:20px;display:grid;place-items:center;background:var(--surface)}.gest i{width:110px;height:4px;border-radius:2px;background:#d8d5e6;opacity:.7}
+/* 3B floating bar with centre add */
+.float{position:relative;flex:none;display:flex;align-items:center;justify-content:space-around;height:64px;margin:0 22px 14px;border-radius:32px;background:var(--raised);border:1px solid var(--border-strong);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.float button{display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;font-size:11.5px;font-weight:600;color:var(--faint);width:70px}
+.float [aria-current=page]{color:var(--accent)}
+.float .mid{display:grid;place-items:center;width:54px;height:54px;margin-top:-26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);border:5px solid var(--bg);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+/* 3C icon bar + extended button */
+.nav2{flex:none;display:flex;height:60px;background:var(--bg);border-top:1px solid var(--border)}
+.nav2 button{flex:1;display:grid;place-items:center;border:none;background:none;color:var(--faint);position:relative}
+.nav2 [aria-current=page]{color:var(--accent)}
+.nav2 [aria-current=page]::after{content:"";position:absolute;bottom:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.fabx{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:none;border-radius:26px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+
+/* notes */
+.notes{display:flex;flex-direction:column;list-style:none;margin:0;padding:0 14px}
+.n h4{margin:0;font-size:16px;font-weight:700;color:var(--strong)}
+.n p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.n .d{font-size:12px;color:var(--faint)}
+.n code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--accent)}
+.na{gap:9px}
+.na .n{display:flex;align-items:center;gap:10px;padding:13px 12px 13px 15px;background:var(--surface);border:1px solid var(--border);border-radius:15px}
+.na .n .tx{flex:1}
+.na .d{display:block;margin-top:5px}
+.nb .n{padding:14px 2px;border-bottom:1px solid var(--border)}
+.nb .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.nb p{-webkit-line-clamp:1}
+.nc{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.nc .n{padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.nc .n:nth-child(1){background:linear-gradient(160deg,rgba(180,162,245,.16),var(--surface) 70%);border-color:#3b3556}
+.nc p{-webkit-line-clamp:5;margin-top:6px}
+.nc .d{display:block;margin-top:10px}
+.pin{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--accent)}
+.sechead{padding:20px 18px 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sechead h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--strong)}
+.sechead span{font-size:13px;color:var(--faint)}
+
+.foot{margin-top:56px;padding:18px 20px;border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);color:var(--soft);max-width:70ch}
+.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M5 12.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z M14 4v5h5 M9 13h7 M9 17h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="band">
+  <h1>Cove UI polish options</h1>
+  <p class="lede">Four parts of the phone app, each with three ways to polish it. <b>A is always what the app looks like today</b>, so you can compare. Pick one letter per part, mix them freely, or tell me what to change.</p>
+  <p class="lede">Reply like <b>1B, 2A, 3C, 4B</b>.</p>
+
+  <section>
+    <h2><span>1</span>Task rows</h2>
+    <p class="sub">The thing you look at most. Same five tasks in each, so only the style changes.</p>
+    <div class="row">
+      <figure><div class="cut top"><div class="banner" style="height:70px"><img src="lavender-nook.jpg" alt=""><div class="t"><h3 style="font-size:22px">Today</h3></div></div><ul class="list ta js-tasks"></ul></div>
+        <figcaption><b><em>1A</em>Cards (now)</b>Boxed cards with a border. Clear, but each task is a heavy block.</figcaption></figure>
+      <figure><div class="cut top"><div class="banner" style="height:70px"><img src="lavender-nook.jpg" alt=""><div class="t"><h3 style="font-size:22px">Today</h3></div></div><ul class="list tb js-tasks"></ul></div>
+        <figcaption><b><em>1B</em>Open rows</b>No boxes, just thin lines and bigger text. Calmer and fits more. Urgent gets a red edge and glow.</figcaption></figure>
+      <figure><div class="cut top"><div class="banner" style="height:70px"><img src="lavender-nook.jpg" alt=""><div class="t"><h3 style="font-size:22px">Today</h3></div></div><ul class="list tc js-tasks"></ul></div>
+        <figcaption><b><em>1C</em>Soft cards, colour edge</b>Rounder, no border, a small bar on the left shows priority at a glance (red, orange, blue).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>2</span>Top of the screen</h2>
+    <p class="sub">What greets you when you open Today.</p>
+    <div class="row">
+      <figure><div class="cut mid"><div class="banner"><img src="lavender-nook.jpg" alt=""><div class="t"><h3>Today</h3><p>Sunday, 6 December</p></div></div><div class="sum"><span><b>1 of 5</b> completed</span><span>20%</span></div><ul class="list ta js-tasks" data-n="3"></ul><div class="fade"></div></div>
+        <figcaption><b><em>2A</em>Image banner (now)</b>Picture strip with the title on it. Pretty, but it uses a lot of height.</figcaption></figure>
+      <figure><div class="cut mid"><div class="hb"><div class="tt"><h3>Today</h3><p>Sunday, 6 December</p></div><div class="ring"><img src="lavender-nook.jpg" alt=""><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30" stroke="#2a2736"/><circle cx="33" cy="33" r="30" stroke="#b4a2f5" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="150.8"/></svg></div></div><div class="sum" style="margin-top:-4px"><span><b>1 of 5</b> completed</span><span>20%</span></div><ul class="list ta js-tasks" data-n="3"></ul><div class="fade"></div></div>
+        <figcaption><b><em>2B</em>Big title + progress ring</b>Large plain title, the picture shrinks to a round badge that doubles as the progress ring. Saves about 60 px.</figcaption></figure>
+      <figure><div class="cut mid"><div class="hero"><img src="lavender-nook.jpg" alt=""><div class="t"><h3>Today</h3><div class="chips"><span class="chip">Sun, 6 Dec</span><span class="chip a">1 of 5 done</span></div></div></div><ul class="list ta js-tasks" data-n="3" style="margin-top:6px"></ul><div class="fade"></div></div>
+        <figcaption><b><em>2C</em>Full-width hero</b>The picture runs edge to edge under the status bar and melts into the background. Most atmosphere, a little taller.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>3</span>Bottom bar and add button</h2>
+    <p class="sub">How you switch screens and add a task.</p>
+    <div class="row">
+      <figure><div class="cut bot"><div class="stage"><div class="ghost"><i></i><i></i><i></i><i></i></div><div class="fade"></div><button class="fab" aria-label="Add task"><svg width="26" height="26"><use href="#i-plus"/></svg></button></div>
+        <div class="nav"><button aria-current="page"><span class="pill"><svg width="22" height="22"><use href="#i-tasks"/></svg></span>Today</button><button><span class="pill"><svg width="22" height="22"><use href="#i-notes"/></svg></span>Notes</button></div><div class="gest"><i></i></div></div>
+        <figcaption><b><em>3A</em>Full bar + round button (now)</b>Standard Android bar with a pill under the active tab. Round add button floats above.</figcaption></figure>
+      <figure><div class="cut bot"><div class="stage"><div class="ghost"><i></i><i></i><i></i><i></i></div><div class="fade"></div></div>
+        <div class="float"><button aria-current="page"><svg width="24" height="24"><use href="#i-tasks"/></svg>Today</button><span class="mid"><svg width="26" height="26"><use href="#i-plus"/></svg></span><button><svg width="24" height="24"><use href="#i-notes"/></svg>Notes</button></div></div>
+        <figcaption><b><em>3B</em>Floating bar, add in the middle</b>A rounded bar that floats above the content with Add as the centre button. Add is always one thumb-tap away and the corner is free.</figcaption></figure>
+      <figure><div class="cut bot"><div class="stage"><div class="ghost"><i></i><i></i><i></i><i></i></div><div class="fade"></div><button class="fabx"><svg width="22" height="22"><use href="#i-plus"/></svg>Add task</button></div>
+        <div class="nav2"><button aria-current="page"><svg width="26" height="26"><use href="#i-tasks"/></svg></button><button><svg width="26" height="26"><use href="#i-notes"/></svg></button></div><div class="gest" style="background:var(--bg)"><i></i></div></div>
+        <figcaption><b><em>3C</em>Icon bar + labelled button</b>Slimmer icon-only bar with a dot, and the add button says "Add task" so it is obvious. Gives back some height.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>4</span>Notes list</h2>
+    <p class="sub">The same three notes in each.</p>
+    <div class="row">
+      <figure><div class="cut top"><div class="sechead"><h3>Notes</h3><span>3 notes</span></div><ul class="notes na js-notes"></ul></div>
+        <figcaption><b><em>4A</em>Big cards (now)</b>Title, two lines and the date, with an arrow.</figcaption></figure>
+      <figure><div class="cut top"><div class="sechead"><h3>Notes</h3><span>3 notes</span></div><ul class="notes nb js-notes"></ul></div>
+        <figcaption><b><em>4B</em>Compact list</b>One line each, date on the right, thin dividers. Many more notes visible at once.</figcaption></figure>
+      <figure><div class="cut top"><div class="sechead"><h3>Notes</h3><span>3 notes</span></div><div class="notes nc js-notes"></div></div>
+        <figcaption><b><em>4C</em>Two-column grid</b>Short square-ish cards with more of each note showing. The first one is highlighted as an example of a pinned note (pin would be a new feature).</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="foot"><b>Not shown:</b> colour changes, fonts and the add-task sheet are unchanged. If something else on the phone bothers you, tell me what and I will add options for it.</div>
+</main>
+
+<script>
+const chev = (n, c) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${n === 1 ? '<path d="M6 14l6-6 6 6"/>' : n === 2 ? '<path d="M6 11l6-6 6 6M6 18l6-6 6 6"/>' : '<path d="M6 8l6-6 6 6M6 14l6-6 6 6M6 20l6-6 6 6"/>'}</svg>`;
+const checkSvg = '<svg width="28" height="28" viewBox="0 0 28 28"><rect class="ring" x="2" y="2" width="24" height="24" rx="7"/></svg>';
+const checkOn = '<svg width="28" height="28" viewBox="0 0 28 28"><rect class="fill" x="1" y="1" width="26" height="26" rx="8"/><path class="mark" d="M8 14.5l4 4 8-9"/></svg>';
+const tasks = [
+  { t: 'rtx', p: 3, c: 'var(--red)', due: ['Due today', 'today'], cls: 'urgent' },
+  { t: 'Pay electricity bill', p: 2, c: 'var(--orange)', due: ['Due tomorrow', 'soon'] },
+  { t: 'Call the dentist', p: 1, c: 'var(--blue)', due: ['Due today', 'today'] },
+  { t: 'Water the plants', p: 1, c: 'var(--blue)' },
+  { t: 'mario super bros 2', p: 1, c: 'var(--blue)', cls: 'done' },
+];
+document.querySelectorAll('.js-tasks').forEach((ul) => {
+  const n = Number(ul.dataset.n || 5);
+  ul.innerHTML = tasks.slice(0, n).map((k) => `
+    <li class="item ${k.cls || ''}" style="--p:${k.c}">
+      <button class="tap check" aria-label="Done">${k.cls === 'done' ? checkOn : checkSvg}</button>
+      <div class="txt"><span>${k.t}</span>${k.due ? `<span class="due ${k.due[1]}">${k.due[0]}</span>` : ''}</div>
+      <span class="pri">${chev(k.p, k.c)}</span>
+      <button class="tap" aria-label="More" style="width:36px;color:#948fa6"><svg width="22" height="22"><use href="#i-more"/></svg></button>
+    </li>`).join('');
+});
+const notes = [
+  { t: 'Git commands I forget', p: 'Undo the last commit but keep my changes: <code>git reset --soft HEAD~1</code>. See what changed in one file with git diff.', d: '6 Dec' },
+  { t: 'Wi-Fi and router', p: 'Router login is on the sticker at the back. Guest network password changes every month, ask Dad.', d: '4 Dec' },
+  { t: 'Gift ideas', p: 'Mum: a warm scarf. Dad: the book about trains. Sis: headphones if the sale is still on.', d: '1 Dec' },
+];
+const arrow = '<svg width="20" height="20" style="color:var(--faint)"><use href="#i-go"/></svg>';
+document.querySelectorAll('.js-notes').forEach((ul) => {
+  const cls = ul.className;
+  ul.innerHTML = notes.map((k, i) => {
+    if (cls.includes('na')) return `<li class="n"><div class="tx"><h4>${k.t}</h4><p>${k.p}</p><span class="d">${k.d}</span></div>${arrow}</li>`;
+    if (cls.includes('nb')) return `<li class="n"><div class="top"><h4>${k.t}</h4><span class="d">${k.d}</span></div><p>${k.p}</p></li>`;
+    return `<div class="n">${i === 0 ? '<span class="pin">PINNED</span>' : ''}<h4>${k.t}</h4><p>${k.p}</p><span class="d">${k.d}</span></div>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

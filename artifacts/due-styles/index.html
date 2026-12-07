@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove due date styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product review in the app's own night palette.
+   IDEA: a crit wall of real Cove task lists, one per way of showing a due date.
+   PICTURE: the task cards themselves, with overdue / today / tomorrow / later / no date.
+   COLOUR and TYPE: Cove dark (#0e1517, mint #3fd9a6, red overdue, amber today); Plus Jakarta Sans, the app's font.
+   LAYOUT: modest title, then a 2-column grid of options that stacks on narrow screens. */
+:root{color-scheme:dark;--bg:#0e1517;--surface:#141d20;--muted:#111a1c;--raised:#1a2528;--border:#243033;--border-muted:#1e292c;--ink:#e8eeee;--strong:#f4f7f7;--soft:#a3b0b2;--faint:#7e8c8f;--accent:#3fd9a6;--red:#f0605d;--red-bg:#2a1a1d;--red-line:#3a2529;--amber:#f5b14b;--amber-bg:#2a2216;--amber-line:#3d3120;--danger-surface:#24181b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--strong);text-wrap:balance}
+.lede{margin:0 0 32px;max-width:66ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--muted);border:1px solid var(--border-muted);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.letter{font-size:22px;font-weight:800;color:var(--accent)}
+.title{font-size:17px;font-weight:700;color:var(--strong)}
+.badge{font-size:12px;color:var(--soft);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.desc{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--soft)}
+
+.card{display:flex;align-items:center;gap:12px;min-height:54px;padding:7px 10px 7px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.card.urgent{background:var(--danger-surface);border-color:var(--red-line)}
+.box{flex:none;width:24px;height:24px;border:2px solid #6b7a7d;border-radius:6px}
+.body{flex:1;display:flex;flex-direction:column;gap:2px}
+.t{font-size:15px;font-weight:600}
+.chev{flex:none}
+.dots{flex:none;width:20px;display:flex;justify-content:center}
+
+/* A: plain text (now) */
+.plain{flex:none;font-size:13px;color:var(--soft);white-space:nowrap}
+.plain.over{font-size:12px;font-weight:600;color:var(--red);background:var(--red-bg);border:1px solid var(--red-line);border-radius:999px;padding:2px 9px}
+
+/* B: pills for every date, coloured by urgency */
+.pill{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap;border:1px solid var(--border);background:var(--raised);color:var(--soft)}
+.pill.over{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.pill.today{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+.pill.soon{color:var(--accent);background:rgba(63,217,166,.08);border-color:rgba(63,217,166,.25)}
+
+/* C: second line under the task */
+.sub{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:var(--faint)}
+.sub.over{color:var(--red)}
+.sub.today{color:var(--amber)}
+.sub.soon{color:var(--accent)}
+
+/* D: calendar tile */
+.tile{flex:none;width:42px;border-radius:8px;overflow:hidden;border:1px solid var(--border);text-align:center;background:var(--raised)}
+.tile .m{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:1px 0;background:#2a383b;color:var(--soft)}
+.tile .d{display:block;font-size:16px;font-weight:800;line-height:1.5;color:var(--strong)}
+.tile.over{border-color:var(--red-line)}.tile.over .m{background:var(--red);color:#1a0c0d}
+.tile.today{border-color:var(--amber-line)}.tile.today .m{background:var(--amber);color:#1f1606}
+.tile.soon .m{background:var(--accent);color:#0b1a16}
+.tile-gap{flex:none;width:42px}
+
+/* E: countdown */
+.count{flex:none;min-width:58px;text-align:right;font-size:13px;font-weight:700;white-space:nowrap;color:var(--faint)}
+.count.over{color:var(--red)}
+.count.today{color:var(--amber)}
+.count.soon{color:var(--accent)}
+.card.edge-over{box-shadow:inset 3px 0 0 var(--red)}
+.card.edge-today{box-shadow:inset 3px 0 0 var(--amber)}
+
+footer{margin-top:28px;font-size:13px;color:var(--faint)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Due date styles</h1>
+  <p class="lede">The same five tasks in each option: overdue, due today, due tomorrow, due next week and no date. Today is Sunday 6 December in these samples.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Sample tasks. Colours are the app's real theme values plus an amber for "today".</footer>
+</main>
+<script>
+{
+  const cal = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const warn = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11" r=".9" fill="currentColor"/></svg>';
+  const chev = {
+    urgent: ['M5 8l5-4.5L15 8M5 12l5-4.5 5 4.5M5 16l5-4.5 5 4.5', '#f0605d'],
+    high: ['M5 10l5-4.5 5 4.5M5 14l5-4.5 5 4.5', '#f59e4b'],
+    normal: ['M5 12.5l5-4.5 5 4.5', '#5b9bfa'],
+  };
+  const icon = (p) => `<svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${chev[p][0]}" fill="none" stroke="${chev[p][1]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const dots = '<span class="dots"><svg width="4" height="16" viewBox="0 0 4 16" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="#8c9a9c"/><circle cx="2" cy="8" r="1.6" fill="#8c9a9c"/><circle cx="2" cy="14" r="1.6" fill="#8c9a9c"/></svg></span>';
+
+  // kind: over | today | soon (tomorrow) | later | none
+  const tasks = [
+    { text: 'Renew car insurance', prio: 'normal', kind: 'over', short: 'Thu, 3 Dec', rel: '3 days late', count: '−3d', m: 'DEC', d: '3' },
+    { text: 'Reply to the landlord', prio: 'urgent', kind: 'today', short: 'Sun, 6 Dec', rel: 'Today', count: 'Today', m: 'DEC', d: '6' },
+    { text: 'Book dentist appointment', prio: 'high', kind: 'soon', short: 'Mon, 7 Dec', rel: 'Tomorrow', count: '1d', m: 'DEC', d: '7' },
+    { text: 'Plan weekend trip', prio: 'normal', kind: 'later', short: 'Sat, 12 Dec', rel: 'Sat, 12 Dec', count: '6d', m: 'DEC', d: '12' },
+    { text: 'Buy groceries for the week', prio: 'normal', kind: 'none' },
+  ];
+
+  const row = (t, mid, extra = '', body = '') => `
+    <div class="card${t.prio === 'urgent' ? ' urgent' : ''}${extra}"><span class="box"></span>
+      <div class="body"><span class="t">${t.text}</span>${body}</div>${mid}${icon(t.prio)}${dots}</div>`;
+
+  const options = [
+    {
+      letter: 'A', title: 'Plain text', now: true,
+      desc: 'What the app does now: grey text for future dates, a red pill only when overdue.',
+      render: (t) => row(t, t.kind === 'none' ? '' :
+        t.kind === 'over' ? `<span class="plain over">Overdue · ${t.short}</span>` :
+        `<span class="plain">${t.kind === 'today' ? 'Due today' : 'Due · ' + t.short}</span>`),
+    },
+    {
+      letter: 'B', title: 'Coloured pills, friendly words',
+      desc: 'Every date is a small pill with an icon. Red when late, amber for today, mint for tomorrow, grey for later. Reads as "Today", "Tomorrow", "3 days late".',
+      render: (t) => row(t, t.kind === 'none' ? '' :
+        `<span class="pill ${t.kind}">${t.kind === 'over' ? warn : cal}${t.rel}</span>`),
+    },
+    {
+      letter: 'C', title: 'Date under the task',
+      desc: 'The date sits on a small second line below the task name, so the right side stays clean. Same colours as B.',
+      render: (t) => row(t, '', '', t.kind === 'none' ? '' :
+        `<span class="sub ${t.kind}">${t.kind === 'over' ? warn : cal}${t.kind === 'over' ? 'Overdue · ' + t.short : t.kind === 'today' ? 'Due today' : t.kind === 'soon' ? 'Due tomorrow' : 'Due ' + t.short}</span>`),
+    },
+    {
+      letter: 'D', title: 'Calendar tile',
+      desc: 'A tiny calendar page with month and day. The top strip turns red when late, amber for today, mint for tomorrow.',
+      render: (t) => row(t, t.kind === 'none' ? '<span class="tile-gap"></span>' :
+        `<span class="tile ${t.kind}" aria-label="Due ${t.short}"><span class="m">${t.m}</span><span class="d">${t.d}</span></span>`),
+    },
+    {
+      letter: 'E', title: 'Countdown + edge colour',
+      desc: 'A short countdown on the right ("Today", "1d", "6d", "−3d"). Late and today tasks also get a thin coloured strip on the left edge.',
+      render: (t) => row(t, t.kind === 'none' ? '<span class="count"></span>' :
+        `<span class="count ${t.kind}" title="Due ${t.short}">${t.count}</span>`,
+        t.kind === 'over' ? ' edge-over' : t.kind === 'today' ? ' edge-today' : ''),
+    },
+  ];
+
+  document.getElementById('grid').innerHTML = options.map((o) => `
+    <section class="panel" aria-label="${o.title}">
+      <div class="head"><span class="letter">${o.letter}</span><span class="title">${o.title}</span>${o.now ? '<span class="badge">In the app now</span>' : ''}</div>
+      <p class="desc">${o.desc}</p>
+      ${tasks.map(o.render).join('')}
+    </section>`).join('');
+}
+</script>
+</body>
+</html>

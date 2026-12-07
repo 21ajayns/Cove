@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove note titles and rows preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: "## Title" makes a heading and "Name :: value" makes a row with the name on the left and the text or command on the right.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans, mono for commands.
+   LAYOUT: heading, what you type next to what you get on a PC, the same on a phone, then how plain words on the right can look. Copy works. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--code:#0e0d14;--border:#2a2736;--bs:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--acc:#b4a2f5;--ok:#7be0a3;--mono:ui-monospace,'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+svg{display:block}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+.band{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+h2{margin:44px 0 6px;font-size:21px;font-weight:800;color:var(--strong)}
+.lede{margin:0 0 22px;max-width:76ch;color:var(--soft)}.lede b{color:var(--ink);font-weight:600}
+.pair{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.src,.out{border-radius:18px;border:1px solid var(--bs)}
+.src{flex:0 1 430px;background:var(--surface);padding:16px 18px}
+.out{flex:1 1 520px;background:var(--bg);padding:18px 22px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.lab{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.src pre{margin:0;font:14px/1.75 var(--mono);color:#d8d5e6;white-space:pre-wrap}
+.src pre i{font-style:normal;color:var(--acc)}.src pre u{text-decoration:none;color:var(--faint)}
+.phone{width:340px;max-width:100%;background:var(--bg);border:1px solid var(--bs);border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hero{height:130px;background:linear-gradient(135deg,#3a2f66,#1d1832 60%,#2c2250);position:relative}
+.hero b{position:absolute;left:18px;bottom:14px;font-size:24px;font-weight:800;color:#fff}
+.card{margin:-14px 10px 14px;padding:14px 14px 6px;background:var(--surface);border:1px solid var(--border);border-radius:22px;position:relative}
+.ttl{margin:0 0 4px;font-size:22px;font-weight:800;color:var(--strong)}.sub{margin:0 0 6px;font-size:12.5px;color:var(--faint)}
+/* the new pieces */
+.hd{display:flex;align-items:center;gap:14px;margin:20px 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hd::after{content:"";flex:1;height:1px;background:var(--bs)}
+.row{display:flex;align-items:center;gap:14px;margin:0 0 8px}
+.row .n{flex:none;width:160px;line-height:1.5;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:0 3px 0 0;border:1px solid rgba(180,162,245,.3);border-radius:8px;background:rgba(180,162,245,.13)}
+.chip code{padding:1px 4px 1px 10px;font:600 13.5px/1.7 var(--mono);color:#e4dffa;overflow-wrap:anywhere}
+.chip.sans code{font:500 14.5px/1.7 'Plus Jakarta Sans',system-ui,sans-serif}
+.cp{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:var(--acc);flex:none}.cp:hover{background:rgba(180,162,245,.2)}.cp.done{color:var(--ok)}
+.p{margin:0 0 8px;color:var(--ink);line-height:1.7}
+.phone .row{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:12px}.phone .row .n{width:auto}
+.phone .hd{margin-top:16px}
+.opts{display:flex;flex-wrap:wrap;gap:22px}.opt{flex:1 1 420px}.opt h3{margin:0 0 4px;font-size:16px;font-weight:800;color:var(--strong)}.opt h3 em{font-style:normal;color:var(--acc);margin-right:6px}.opt p.d{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
+.opt .out{padding:14px 18px}
+.rules{margin-top:36px;max-width:76ch;color:var(--soft)}.rules li{margin:5px 0}.rules b{color:var(--ink)}code.k{font:13px var(--mono);padding:1px 6px;border-radius:5px;background:var(--surface);border:1px solid var(--bs);color:#e4dffa}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Titles and rows inside a note</h1>
+  <p class="lede">Two small things to type in a note. <b><code class="k">## Title</code></b> makes a heading with a line. <b><code class="k">Name :: value</code></b> puts the name on the left and the text or command on the right, with a copy button. The sample is your Docker section. Try Copy.</p>
+
+  <h2>On the PC</h2>
+  <div class="pair">
+    <div class="src"><div class="lab">What you type</div><pre id="srcText"></pre></div>
+    <div class="out"><div class="lab">What you read</div><div id="pc"></div></div>
+  </div>
+
+  <h2>On the phone</h2>
+  <div class="pair">
+    <div class="phone"><div class="hero"><b>Server IP</b></div><div class="card"><div class="sub">Edited today</div><div id="ph"></div></div></div>
+    <div style="flex:1 1 300px;max-width:52ch;color:var(--soft)">On a phone the name sits above its value, so a long command gets the whole width and wraps instead of squeezing.</div>
+  </div>
+
+  <h2>What if the right side is plain words?</h2>
+  <p class="lede">Rows like <b><code class="k">Server :: 192.168.1.40</code></b> or <b><code class="k">Note :: restart after deploy</code></b> have no command in them. Two ways to show those.</p>
+  <div class="opts">
+    <div class="opt"><h3><em>A</em>Same chip, same code font</h3><p class="d">Every row looks alike. Simple, and copy always works.</p><div class="out" id="optA"></div></div>
+    <div class="opt"><h3><em>B</em>Chip, normal font for words</h3><p class="d">A command with backticks stays code. Plain words use the normal font, so text does not look like a command.</p><div class="out" id="optB"></div></div>
+  </div>
+
+  <ul class="rules">
+    <li><b>Heading:</b> a line that starts with <code class="k">## </code> and a space. The notes list shows it as plain words.</li>
+    <li><b>Row:</b> the first <code class="k">::</code> on a line splits it. Both sides must have something, or the line stays plain text.</li>
+    <li><b>Backticks on the right are optional.</b> <code class="k">Stop :: docker-compose stop</code> and <code class="k">Stop :: `docker-compose stop`</code> look the same.</li>
+    <li>It works in the reader. In the editor you type plain text and a hint line reminds you of the two marks.</li>
+  </ul>
+</div>
+<script>
+const COPY='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const OK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const NOTE=['## Docker','Run migration :: docker-compose run --rm artisan migrate','Stop :: docker-compose stop','Start :: docker-compose up -d','','## Server','Address :: 192.168.1.40','Log in first with `ssh deploy@192.168.1.40`.'];
+function render(lines,sans){
+  return lines.map(l=>{
+    if(!l.trim()) return '<div style="height:8px"></div>';
+    const h=/^##\s+(.+?)\s*$/.exec(l); if(h) return `<div class="hd"><span>${esc(h[1])}</span></div>`;
+    const at=l.indexOf('::');
+    if(at>=0){const n=l.slice(0,at).trim(), v=l.slice(at+2).trim().replace(/^`(.+)`$/,'$1');
+      if(n&&v){const plain=sans&&!/^(docker|ssh|sudo|git|npm|cd|ls|cat|curl|php|python)\b/.test(v)&&!/^\d+(\.\d+){3}$/.test(v);
+        return `<div class="row"><span class="n">${esc(n)}</span><span class="chip${plain?' sans':''}"><code>${esc(v)}</code><button class="cp" data-t="${esc(v)}" aria-label="Copy">${COPY}</button></span></div>`;}}
+    return '<p class="p">'+esc(l).replace(/`([^`]+)`/g,(m,c)=>`<span class="chip"><code>${c}</code><button class="cp" data-t="${c}" aria-label="Copy">${COPY}</button></span>`)+'</p>';
+  }).join('');
+}
+document.getElementById('srcText').innerHTML=NOTE.map(l=>esc(l).replace(/^(##)/,'<i>$1</i>').replace(' :: ',' <i>::</i> ')).join('\n');
+document.getElementById('pc').innerHTML=render(NOTE);
+document.getElementById('ph').innerHTML=render(NOTE);
+const PLAIN=['## Server','Address :: 192.168.1.40','Note :: restart after deploy','Owner :: Sam from the ops team','Log in :: ssh deploy@192.168.1.40'];
+document.getElementById('optA').innerHTML=render(PLAIN,false);
+document.getElementById('optB').innerHTML=render(PLAIN,true);
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;try{navigator.clipboard.writeText(b.dataset.t)}catch(_){}const o=b.innerHTML;b.classList.add('done');b.innerHTML=OK;setTimeout(()=>{b.classList.remove('done');b.innerHTML=o},1100)});
+</script>
+</body>
+</html>

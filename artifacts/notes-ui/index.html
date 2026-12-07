@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove notes preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: a working mock of the Notes screen: title-only list, open to read, edit page, mark words as code with a copy button.
+   PICTURE: the real app frame, the portrait panel beside the content.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans, mono for code.
+   LAYOUT: short heading, then the app frame at a fixed comfortable height. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--muted:#15141c;--raised:#1f1c28;--hover:#211e2b;--border:#2a2736;--border-strong:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--accent:#b4a2f5;--accent-strong:#7f68dc;--accent-ink:#17122b;--red:#f0605d;--red-bg:#26171d;--red-line:#3e2530;--blue:#5b9bfa;--orange:#f59e4b;--mono:ui-monospace,'Cascadia Code','SF Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+.lede{margin:0 0 22px;max-width:70ch;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:600}
+
+.app{display:flex;gap:8px;padding:12px;height:680px;background:var(--bg);border:1px solid var(--border);border-radius:20px}
+.panel{flex:0 0 clamp(220px,26vw,330px);border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)}
+.panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.content{flex:1;display:flex;flex-direction:column;padding:26px 28px 20px;max-width:880px;margin-inline:auto;width:100%}
+
+/* tabs */
+.tabs{display:inline-flex;align-self:flex-start;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:22px}
+.tab{border:none;background:none;border-radius:9px;padding:7px 18px;font-weight:600;font-size:14px;color:var(--soft)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+.scroll{flex:1;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+
+/* headings row */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h2{margin:0;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--strong)}
+.top .sub{margin-top:4px;font-size:14px;color:var(--faint)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-strong);background:var(--surface);border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px;color:var(--ink)}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#c5b7f8}
+.btn.danger{color:var(--red)}
+.btn.danger:hover{background:var(--red-bg);border-color:var(--red-line)}
+.btn.sure{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg,.icon-btn svg{flex:none}
+
+/* list of title-only blocks */
+.list{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.note{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:62px;padding:12px 16px 12px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.note:hover{background:var(--hover);border-color:var(--border-strong)}
+.note .txt{flex:1;display:flex;flex-direction:column;gap:5px}
+.note .t{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note .t.untitled{color:var(--faint);font-weight:500}
+.note .snip{display:none;font-size:14px;line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.note .snip:empty{display:none}
+.note .when{flex:none;font-size:12.5px;color:var(--faint)}
+.note .go{flex:none;color:var(--faint)}
+.list.rich .note{min-height:96px;padding:16px 18px 16px 22px}
+.list:not(.rich) .snip{display:none}
+.seg{display:inline-flex;gap:3px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:11px}
+.seg button{border:none;background:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--soft)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--raised);color:var(--accent)}
+.top .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:40px 0;text-align:center;color:var(--faint)}
+
+/* view + edit page */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:6px 8px 6px 0;font-weight:600;color:var(--soft)}
+.back:hover{color:var(--ink)}
+.actions{display:flex;gap:8px}
+.page-title{margin:0 0 4px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--strong);overflow-wrap:anywhere}
+.page-meta{margin-bottom:20px;font-size:13px;color:var(--faint)}
+.body p{margin:0 0 10px;font-size:16px;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.body p.gap{height:8px;margin:0}
+
+/* inline code with copy button next to it */
+.code-chip{display:inline-flex;align-items:center;vertical-align:baseline;gap:2px;margin:0 1px;padding:0 3px 0 0;background:rgba(180,162,245,.13);border:1px solid rgba(180,162,245,.3);border-radius:8px}
+.code-chip code{padding:1px 4px 1px 9px;font:500 14px/1.6 var(--mono);color:#ddd5ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{display:inline-grid;place-items:center;width:26px;height:26px;border:none;background:none;border-radius:6px;color:var(--accent)}
+.copy:hover{background:rgba(180,162,245,.22)}
+.copy.done{color:#7fe3b2}
+.block{margin:6px 0 14px;background:var(--muted);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden}
+.block-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border-bottom:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--faint)}
+.block .copy-text{display:inline-flex;align-items:center;gap:6px;border:none;background:none;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.block .copy-text:hover{background:rgba(180,162,245,.18)}
+.block .copy-text.done{color:#7fe3b2}
+.block pre{margin:0;padding:12px 16px;overflow-x:auto;font:400 14px/1.65 var(--mono);color:#ddd5ff;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+
+/* edit */
+.title-input{width:100%;border:none;border-bottom:1px solid var(--border);background:none;padding:2px 0 12px;margin-bottom:14px;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--strong)}
+.title-input::placeholder{color:var(--faint)}
+.title-input:focus{outline:none;border-color:var(--accent)}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--faint)}
+.hint kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--border-strong);border-radius:5px;background:var(--surface);color:var(--soft)}
+.editor{position:relative;min-height:240px}
+.editor .mirror,.editor textarea{margin:0;padding:12px 14px;font:400 16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;border:1px solid transparent;border-radius:12px;width:100%}
+.editor .mirror{position:absolute;inset:0;color:transparent;pointer-events:none;background:var(--surface);border-color:var(--border);overflow:hidden}
+.editor textarea{position:relative;display:block;background:transparent;resize:none;min-height:240px;overflow:hidden;caret-color:var(--accent)}
+.editor:focus-within .mirror{border-color:var(--accent)}
+.editor textarea:focus{outline:none}
+.hl{background:rgba(180,162,245,.2);border-radius:4px;box-shadow:0 0 0 1px rgba(180,162,245,.3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--raised);border:1px solid var(--border-strong);border-radius:10px;padding:9px 16px;font-size:14px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .15s}
+.toast.show{opacity:1}
+
+/* Today tab stub */
+.todo-card{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
+.todo-card.urgent{background:var(--red-bg);border-color:var(--red-line)}
+.todo-card .box{flex:none;width:26px;height:26px;border:2px solid #757088;border-radius:6px}
+.todo-card .tt{flex:1;font-weight:600}
+.stub-note{margin-top:18px;font-size:13px;color:var(--faint)}
+
+@media(max-width:760px){.panel{display:none}.app{height:auto;min-height:620px;padding:8px}.content{padding:18px 8px 14px}.top h2{font-size:28px}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Notes preview</h1>
+  <p class="lede">Try it: each note is a bigger card with its title and the first two lines underneath. Tap a note to read it. <b>Edit</b> or <b>New note</b> opens the same page. In the edit page, select words and press <b>Mark as code</b> (or Ctrl+E). In the read view, every code piece has a copy button next to it. Notes here are not saved between visits.</p>
+
+  <div class="app">
+    <aside class="panel"><img src="portrait.jpg" alt="A cosy gaming desk with headphones, a controller and a sleeping cat"></aside>
+    <section class="content">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-today" aria-selected="false">Today</button>
+        <button class="tab" role="tab" id="tab-notes" aria-selected="true">Notes</button>
+      </div>
+      <div class="screen" id="screen"></div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const I = {
+  plus:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>',
+  chev:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>',
+  edit:'<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3.5l4 4L7 17H3v-4z"/></svg>',
+  trash:'<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5v-2h4v2M5.5 5.5l.8 11h7.4l.8-11"/></svg>',
+  copy:'<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>',
+  tick:'<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',
+  code:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg>'
+};
+
+let uid = 10;
+const notes = [
+  {id:1, title:'Wifi and logins', when:'Today', body:'Home wifi name is Cove-Home and the password is `cove-home-2026`.\nRouter admin page is `192.168.1.1`, user `admin`.'},
+  {id:2, title:'Git commands I forget', when:'Yesterday', body:'Undo the last commit but keep my changes:\n```\ngit reset --soft HEAD~1\n```\nSee what changed in one file: `git diff --stat src/App.svelte`\n\nTidy up a branch before merging:\n```\ngit fetch origin\ngit rebase origin/main\ngit push --force-with-lease\n```'},
+  {id:3, title:'Pancakes', when:'Mon, 30 Nov', body:'1 cup flour, 1 egg, 1 cup milk, 1 tsp baking powder.\nMedium heat, flip when bubbles show.'},
+  {id:4, title:'Gift ideas for Mum', when:'Sat, 28 Nov', body:'Silk scarf, the blue mug set, a plant for the balcony.'},
+  {id:5, title:'Trip plan', when:'Thu, 19 Nov', body:'Day 1: arrive, check in, walk the beach.\nDay 2: boat trip, dinner at the harbour.'},
+  {id:6, title:'App ideas', when:'Tue, 10 Nov', body:'Pomodoro timer, habit streaks, a tiny journal.'}
+];
+
+const state = {tab:'notes', view:'list', id:null, draft:null, confirm:false, rich:true};
+
+/* First lines of a note as plain text, code marks removed */
+function snippet(text){
+  return text.replace(/```[^\S\n]*\n?/g,'').replace(/`/g,'').split('\n').map(l=>l.trim()).filter(Boolean).join(' · ');
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let copies = [];
+let toastTimer;
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* Split a note into plain text and ``` blocks */
+function segments(text){
+  const out=[], re=/```[^\S\n]*\n?([\s\S]*?)\n?```/g; let last=0,m;
+  while((m=re.exec(text))){ if(m.index>last) out.push({t:'text',v:text.slice(last,m.index)}); out.push({t:'block',v:m[1],raw:m[0]}); last=re.lastIndex }
+  if(last<text.length) out.push({t:'text',v:text.slice(last)});
+  return out;
+}
+
+function inlineHtml(line){
+  return esc(line).replace(/`([^`\n]+)`/g,(_,c)=>{
+    copies.push(c.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&'));
+    return `<span class="code-chip"><code>${c}</code><button class="copy" data-copy="${copies.length-1}" title="Copy" aria-label="Copy code">${I.copy}</button></span>`;
+  });
+}
+
+function bodyHtml(text){
+  copies=[];
+  return segments(text).map(s=>{
+    if(s.t==='block'){
+      copies.push(s.v);
+      return `<div class="block"><div class="block-bar"><span>Code</span><button class="copy-text" data-copy="${copies.length-1}">${I.copy}<span>Copy</span></button></div><pre><code>${esc(s.v)}</code></pre></div>`;
+    }
+    const lines=s.v.replace(/^\n+|\n+$/g,'');
+    if(!lines) return '';
+    return lines.split('\n').map(l=>l.trim()?`<p>${inlineHtml(l)}</p>`:'<p class="gap"></p>').join('');
+  }).join('');
+}
+
+/* Highlight layer behind the textarea so marked words show while editing */
+function mirrorHtml(text){
+  return segments(text).map(s=>{
+    if(s.t==='block') return `<span class="hl">${esc(s.raw)}</span>`;
+    return esc(s.v).replace(/`([^`\n]+)`/g,(m)=>`<span class="hl">${m}</span>`);
+  }).join('')+'\n ';
+}
+
+async function copyText(text, btn){
+  let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true }catch(e){
+    try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove() }catch(_){}
+  }
+  if(!ok){ toast('Could not copy here'); return }
+  btn.classList.add('done');
+  const label=btn.querySelector('span'); const old=btn.innerHTML;
+  btn.innerHTML = label ? I.tick+'<span>Copied</span>' : I.tick;
+  setTimeout(()=>{btn.classList.remove('done');btn.innerHTML=old},1400);
+}
+
+function noteById(id){return notes.find(n=>n.id===id)}
+
+/* ---------- screens ---------- */
+function render(){
+  $('#tab-today').setAttribute('aria-selected',state.tab==='today');
+  $('#tab-notes').setAttribute('aria-selected',state.tab==='notes');
+  const el=$('#screen');
+  if(state.tab==='today') return el.innerHTML=todayScreen();
+  if(state.view==='list') el.innerHTML=listScreen();
+  else if(state.view==='view') el.innerHTML=viewScreen();
+  else { el.innerHTML=editScreen(); wireEditor() }
+}
+
+function todayScreen(){
+  return `<div class="top"><div><h2>Today</h2><div class="sub">Sunday, 6 December</div></div></div>
+  <div class="todo-card urgent"><span class="box"></span><span class="tt">rtx</span></div>
+  <div class="todo-card"><span class="box"></span><span class="tt">mario super bros 2</span></div>
+  <div class="todo-card"><span class="box"></span><span class="tt">maria cart 7</span></div>
+  <p class="stub-note">Todo screen as it is in the app today. Only the tab switch above is new.</p>`;
+}
+
+function listScreen(){
+  const items=notes.map(n=>`<li><button class="note" data-open="${n.id}"><span class="txt"><span class="t${n.title?'':' untitled'}">${esc(n.title||'Untitled')}</span><span class="snip">${esc(snippet(n.body))}</span></span><span class="when">${esc(n.when)}</span><span class="go">${I.chev}</span></button></li>`).join('');
+  const rich=true;
+  return `<div class="top"><div><h2>Notes</h2><div class="sub">${notes.length} note${notes.length===1?'':'s'}</div></div>
+  <div class="right"><button class="btn primary" data-new>${I.plus}New note</button></div></div>
+  <div class="scroll">${notes.length?`<ul class="list${rich?' rich':''}">${items}</ul>`:'<div class="empty">No notes yet. Press New note.</div>'}</div>`;
+}
+
+function viewScreen(){
+  const n=noteById(state.id);
+  const del=state.confirm
+    ? `<button class="btn sure" data-del-yes>Delete note</button><button class="btn" data-del-no>Keep</button>`
+    : `<button class="btn" data-edit>${I.edit}Edit</button><button class="btn danger" data-del>${I.trash}Delete</button>`;
+  return `<div class="bar"><button class="back" data-back>${I.back}Notes</button><div class="actions">${del}</div></div>
+  <div class="scroll"><h2 class="page-title">${esc(n.title||'Untitled')}</h2><div class="page-meta">Edited ${esc(n.when)}</div><div class="body">${bodyHtml(n.body)}</div></div>`;
+}
+
+function editScreen(){
+  const d=state.draft;
+  return `<div class="bar"><button class="back" data-cancel>${I.back}Cancel</button><div class="actions"><button class="btn primary" data-save>Save</button></div></div>
+  <div class="scroll">
+    <input class="title-input" id="f-title" placeholder="Title" value="${esc(d.title)}" maxlength="120" autocomplete="off">
+    <div class="toolbar"><button class="btn" id="mark" disabled>${I.code}Mark as code</button><span class="hint">Select words, then press the button or <kbd>Ctrl</kbd>+<kbd>E</kbd>. Select again to undo.</span></div>
+    <div class="editor"><div class="mirror" id="mirror"></div><textarea id="f-body" placeholder="Write your note…" spellcheck="false">${esc(d.body)}</textarea></div>
+  </div>`;
+}
+
+function wireEditor(){
+  const ta=$('#f-body'), mirror=$('#mirror'), mark=$('#mark'), title=$('#f-title');
+  const sync=()=>{ ta.style.height='auto'; ta.style.height=Math.max(240,ta.scrollHeight)+'px'; mirror.innerHTML=mirrorHtml(ta.value); state.draft.body=ta.value };
+  const sel=()=>{ mark.disabled = ta.selectionStart===ta.selectionEnd };
+  const toggle=()=>{
+    const a=ta.selectionStart,b=ta.selectionEnd;
+    if(a===b){ toast('Select some words first'); return }
+    let v=ta.value, s=v.slice(a,b), out, na, nb;
+    const wrapped = s.length>=2 && s.startsWith('`') && s.endsWith('`');
+    const around = a>0 && v[a-1]==='`' && v[b]==='`';
+    if(wrapped){ out=s.replace(/^`+|`+$/g,''); ta.setRangeText(out,a,b,'select') }
+    else if(around){ ta.setRangeText(s,a-1,b+1,'select') }
+    else if(s.includes('\n')){ out='```\n'+s.replace(/^\n+|\n+$/g,'')+'\n```'; ta.setRangeText(out,a,b,'select') }
+    else { ta.setRangeText('`'+s+'`',a,b,'select') }
+    ta.focus(); sync(); sel();
+  };
+  ta.addEventListener('input',sync);
+  ['select','keyup','mouseup','focus','touchend'].forEach(e=>ta.addEventListener(e,sel));
+  document.addEventListener('selectionchange',()=>{ if(document.activeElement===ta) sel() });
+  mark.addEventListener('click',toggle);
+  ta.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='e'){e.preventDefault();toggle()} });
+  title.addEventListener('input',()=>state.draft.title=title.value);
+  sync();
+  (state.draft.isNew?title:ta).focus();
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.id==='tab-today'){state.tab='today';render();return}
+  if(t.id==='tab-notes'){state.tab='notes';render();return}
+  if(t.dataset.copy!==undefined){copyText(copies[+t.dataset.copy],t);return}
+  if(t.dataset.open){state.id=+t.dataset.open;state.view='view';state.confirm=false;render();return}
+  if('new' in t.dataset){state.draft={title:'',body:'',isNew:true};state.view='edit';render();return}
+  if('back' in t.dataset){state.view='list';state.confirm=false;render();return}
+  if('edit' in t.dataset){const n=noteById(state.id);state.draft={title:n.title,body:n.body,isNew:false};state.view='edit';render();return}
+  if('cancel' in t.dataset){state.view=state.draft.isNew?'list':'view';render();return}
+  if('save' in t.dataset){
+    const d=state.draft;
+    if(d.isNew){ if(!d.title.trim()&&!d.body.trim()){state.view='list';render();return}
+      const n={id:uid++,title:d.title.trim(),body:d.body,when:'Just now'}; notes.unshift(n); state.id=n.id }
+    else { const n=noteById(state.id); n.title=d.title.trim(); n.body=d.body; n.when='Just now'; notes.splice(notes.indexOf(n),1); notes.unshift(n) }
+    state.view='view'; render(); toast('Saved'); return;
+  }
+  if('del' in t.dataset){state.confirm=true;render();return}
+  if('delNo' in t.dataset){state.confirm=false;render();return}
+  if('delYes' in t.dataset){notes.splice(notes.indexOf(noteById(state.id)),1);state.view='list';state.confirm=false;render();toast('Note deleted');return}
+});
+render();
+</script>
+</body>
+</html>

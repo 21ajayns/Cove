@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove logo options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product review in the app's lavender night palette.
+   IDEA: the same logo in seven colourings, each shown big and at the sizes it really appears (tab, taskbar, list).
+   PICTURE: the logos themselves, on dark and light strips so legibility is judged honestly.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5, dark indigo #292443); Plus Jakarta Sans.
+   LAYOUT: short heading, a responsive grid of option cards. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--raised:#1f1c28;--border:#2a2736;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--accent:#b4a2f5;--indigo:#292443}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1280px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--strong)}
+.lede{margin:0 0 30px;max-width:70ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.letter{font-size:22px;font-weight:800;color:var(--accent)}
+.name{font-size:17px;font-weight:700;color:var(--strong)}
+.badge{font-size:12px;color:var(--soft);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.desc{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.big{display:grid;place-items:center;padding:18px;border-radius:12px;background:#0b0a11}
+.big .logo{width:170px;height:170px}
+.strip{display:flex;align-items:flex-end;gap:16px;padding:12px 14px;border-radius:12px}
+.strip.dark{background:#0b0a11}
+.strip.light{background:#f1f0f5}
+.strip span{font-size:11px;color:var(--faint);display:block;text-align:center;margin-top:4px}
+.strip.light span{color:#6b6880}
+.sz{display:flex;flex-direction:column;align-items:center}
+.tab{display:flex;align-items:center;gap:8px;width:190px;padding:8px 12px;border-radius:10px 10px 0 0;background:#2b2838;font-size:12.5px;color:#d8d5e6}
+.tab img,.tab svg{width:16px;height:16px;flex:none}
+footer{margin-top:28px;font-size:13px;color:var(--faint)}
+.logo{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="moonF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc3ff"/><stop offset="1" stop-color="#8f7be8"/></linearGradient>
+    <mask id="crescent"><rect width="100" height="100" fill="#fff"/><circle cx="57" cy="39" r="17.5" fill="#000"/></mask>
+  </defs>
+  <symbol id="logo-f" viewBox="0 0 100 100">
+    <rect x="6" y="6" width="88" height="88" rx="26" fill="#292443"/>
+    <rect x="6.75" y="6.75" width="86.5" height="86.5" rx="25.5" fill="none" stroke="#b4a2f5" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle cx="46" cy="44" r="22" fill="url(#moonF)" mask="url(#crescent)"/>
+    <g fill="#b4a2f5"><ellipse cx="50" cy="69" rx="30" ry="2.6" opacity=".95"/><ellipse cx="50" cy="76" rx="21" ry="2.3" opacity=".8"/><ellipse cx="50" cy="82" rx="13" ry="2" opacity=".6"/><ellipse cx="50" cy="87" rx="6" ry="1.5" opacity=".45"/></g>
+  </symbol>
+  <symbol id="logo-g" viewBox="0 0 100 100">
+    <rect x="6" y="6" width="88" height="88" rx="26" fill="#ddd5ff"/>
+    <circle cx="46" cy="44" r="22" fill="#292443" mask="url(#crescent)"/>
+    <g fill="#292443"><ellipse cx="50" cy="69" rx="30" ry="2.6"/><ellipse cx="50" cy="76" rx="21" ry="2.3" opacity=".85"/><ellipse cx="50" cy="82" rx="13" ry="2" opacity=".7"/><ellipse cx="50" cy="87" rx="6" ry="1.5" opacity=".55"/></g>
+  </symbol>
+</svg>
+
+<main class="band">
+  <h1>Logo colour options</h1>
+  <p class="lede">Each logo is shown big, then at the sizes it really appears: a taskbar icon, a list icon and a browser tab. The dark and light strips show how clear it stays on either. A to E are your moon logo recoloured; F and G are a simplified flat version of the same moon that stays sharp when small.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Dark indigo is #292443. Lavender is the app's accent, #b4a2f5.</footer>
+</main>
+
+<script>
+const options = [
+  {k:'a', name:'Teal (original)', badge:'before', img:'a.png', desc:'Your logo as it was. Bright cyan glow on black.'},
+  {k:'b', name:'Indigo glow', badge:'currently in the app', img:'b.png', desc:'The whole picture shifted to indigo. Quite dark, so the moon fades into the tile.'},
+  {k:'c', name:'Brighter indigo', img:'c.png', desc:'Same colours, with the moon and water lifted lighter so they stand out more.'},
+  {k:'d', name:'Indigo tile #292443', img:'d.png', desc:'The tile itself becomes dark indigo and the moon is lavender on top of it.'},
+  {k:'e', name:'Indigo moon on light', img:'e.png', desc:'The moon is dark indigo on a pale lavender tile. Reads as one colour, but looks softer.'},
+  {k:'f', name:'Flat, lavender on indigo', badge:'sharpest', sym:'logo-f', desc:'Redrawn as clean shapes: lavender moon and water on a #292443 tile. Stays clear at 16 px.'},
+  {k:'g', name:'Flat, indigo on lavender', sym:'logo-g', desc:'Redrawn as clean shapes: #292443 moon and water on a pale lavender tile.'}
+];
+const el = (o, size) => o.img
+  ? `<img class="logo" src="${o.img}" width="${size}" height="${size}" alt="">`
+  : `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${o.sym}"/></svg>`;
+const sizes = [64, 40, 32, 24, 16];
+document.getElementById('grid').innerHTML = options.map(o => `
+  <article class="card">
+    <div class="head"><span class="letter">${o.k.toUpperCase()}</span><span class="name">${o.name}</span>${o.badge?`<span class="badge">${o.badge}</span>`:''}</div>
+    <div class="big">${el(o,170)}</div>
+    <div class="strip dark">${sizes.map(s=>`<div class="sz">${el(o,s)}<span>${s}</span></div>`).join('')}</div>
+    <div class="strip light">${sizes.map(s=>`<div class="sz">${el(o,s)}<span>${s}</span></div>`).join('')}</div>
+    <div class="strip dark" style="padding-bottom:0"><div class="tab">${el(o,16)}<span>Cove</span></div></div>
+    <p class="desc">${o.desc}</p>
+  </article>`).join('');
+</script>
+</body>
+</html>

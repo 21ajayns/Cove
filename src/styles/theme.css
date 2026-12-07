@@ -1,0 +1,66 @@
+/*
+ * Design tokens. Every colour, radius and font in the app comes from here,
+ * so a light theme later only needs another block of these values.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (dark, with a hint of lavender) */
+  --bg: #121119;
+  --surface: #18161f;
+  --surface-muted: #15141c;
+  --surface-raised: #1f1c28;
+  --surface-hover: #211e2b;
+
+  /* Borders */
+  --border: #2a2736;
+  --border-muted: #23202e;
+  --border-strong: #332f41;
+
+  /* Text */
+  --text: #ecebf2;
+  --text-strong: #f6f5fa;
+  --text-muted: #aca8bb;
+  --text-faint: #868297;
+
+  /* Accent (lavender, from the portrait) */
+  --accent: #b4a2f5;
+  --accent-strong: #7f68dc;
+  --accent-hover: #c5b7f8;
+  --accent-ink: #17122b;
+  --progress-track: #24202f;
+
+  /* Status */
+  --danger: #e5484d;
+  --danger-text: #f0605d;
+  --danger-surface: #26171d;
+  --danger-border: #3e2530;
+
+  /* Priority */
+  --priority-urgent: #f0605d;
+  --priority-high: #f59e4b;
+
+  /* Due date line */
+  --due-today: #f5b14b;
+  --priority-normal: #5b9bfa;
+
+  /* Controls */
+  --check-ring: #757088;
+  --icon-muted: #948fa6;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Code in notes */
+  --code-text: #ddd5ff;
+  --success: #7fe3b2;
+
+  /* Phone layout */
+
+  /* Type */
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove banner size options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product preview in the app's own lavender night palette.
+   IDEA: the Today screen with the banner at four sizes, so you can see how much picture you get and how many tasks still fit.
+   COLOUR and TYPE: Cove dark (#121119, lavender #b4a2f5); Plus Jakarta Sans.
+   LAYOUT: short heading, then four phone cut-outs side by side (they wrap), each with a caption. */
+:root{color-scheme:dark;--bg:#121119;--surface:#18161f;--muted:#15141c;--border:#2a2736;--border-strong:#332f41;--ink:#ecebf2;--strong:#f6f5fa;--soft:#aca8bb;--faint:#868297;--accent:#b4a2f5;--accent-ink:#17122b;--red:#f0605d;--red-bg:#26171d;--red-line:#3e2530;--blue:#5b9bfa;--orange:#f59e4b;--amber:#f5b14b;--ring:#757088}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0c12;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.band{max-width:1500px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+.lede{margin:0 0 30px;max-width:74ch;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:34px 26px}
+figure{margin:0;width:340px;max-width:100%}
+figcaption{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--soft)}
+figcaption b{display:block;margin-bottom:2px;color:var(--ink);font-size:14.5px}
+figcaption b em{font-style:normal;color:var(--accent);margin-right:6px}
+figcaption .n{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:12px;background:#1f1c28;border:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--ink)}
+
+.phone{position:relative;width:340px;max-width:100%;height:740px;background:var(--bg);border:1px solid var(--border-strong);border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.status{flex:none;display:flex;justify-content:space-between;padding:8px 22px 0;height:30px;font-size:12px;font-weight:600}
+
+.banner{position:relative;flex:none;margin:6px 14px 12px;border-radius:18px;overflow:hidden;border:1px solid var(--border)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,25,.05) 25%,rgba(18,17,25,.82) 100%)}
+.banner .t{position:absolute;left:16px;right:16px;bottom:12px;z-index:1}
+.banner h2{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--strong)}
+.banner p{margin:2px 0 0;font-size:12.5px;color:#cfcbe0}
+.hint{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 11px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(18,17,25,.62);font-size:12.5px;font-weight:600;color:var(--strong)}
+/* full-bleed variant */
+.banner.bleed{margin:-30px 0 8px;border:none;border-radius:0}
+.banner.bleed::after{background:linear-gradient(180deg,rgba(18,17,25,.35) 0%,rgba(18,17,25,0) 28%,rgba(18,17,25,.8) 78%,var(--bg) 100%)}
+.banner.bleed .hint{top:40px}
+
+.sum{flex:none;display:flex;justify-content:space-between;margin:0 14px 12px;font-size:12.5px;color:var(--soft)}.sum b{color:var(--ink);font-weight:600}
+.list{display:flex;flex-direction:column;gap:9px;list-style:none;margin:0;padding:0 14px}
+.item{display:flex;align-items:center;gap:4px;min-height:58px;padding:0 2px 0 4px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+.item.urgent{background:var(--red-bg);border-color:var(--red-line)}
+.item.done{background:var(--muted);border-color:#23202e}
+.item .txt{flex:1;display:flex;flex-direction:column;gap:1px;padding:9px 0;font-weight:600;font-size:15px;line-height:1.35}
+.item.done .txt span:first-child{color:var(--faint);text-decoration:line-through}
+.due{font-size:12px;font-weight:500;color:var(--faint)}.due.today{color:var(--amber)}.due.soon{color:var(--accent)}
+.tap{flex:none;width:44px;height:48px;display:grid;place-items:center;border:none;background:none;padding:0}
+.pri{display:grid;place-items:center;width:40px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
+.plus{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.gesture{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:#d8d5e6;opacity:.7}
+.foot{margin-top:44px;padding:16px 20px;border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);color:var(--soft);max-width:74ch}.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Cove banner size options</h1>
+  <p class="lede">The Today screen with the banner at four sizes. <b>A is the size it has now.</b> The cut-offs at the bottom show how many tasks still fit on a typical phone screen. The Notes screen would use the same size. Reply with a letter, or a height you like.</p>
+  <div class="row" id="row"></div>
+  <div class="foot"><b>Heights shown</b> are for a normal phone about 390 px wide. The picture always fills the banner, so a taller banner shows more of the desk and cat, not a stretched image.</div>
+</main>
+<script>
+const chev=(n,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${n===1?'<path d="M6 14l6-6 6 6"/>':n===2?'<path d="M6 11l6-6 6 6M6 18l6-6 6 6"/>':'<path d="M6 8l6-6 6 6M6 14l6-6 6 6M6 20l6-6 6 6"/>'}</svg>`;
+const box='<svg width="28" height="28" viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="7" fill="none" stroke="#757088" stroke-width="2"/></svg>';
+const boxOn='<svg width="28" height="28" viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="8" fill="#b4a2f5"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#17122b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const more='<svg width="22" height="22" viewBox="0 0 24 24" style="color:#948fa6"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>';
+const tasks=[
+ {t:'rtx',p:3,c:'var(--red)',d:['Due today','today'],cls:'urgent'},
+ {t:'Pay electricity bill',p:2,c:'var(--orange)',d:['Due tomorrow','soon']},
+ {t:'Call the dentist',p:1,c:'var(--blue)',d:['Due today','today']},
+ {t:'Water the plants',p:1,c:'var(--blue)'},
+ {t:'Book flights',p:1,c:'var(--blue)'},
+ {t:'mario super bros 2',p:1,c:'var(--blue)',cls:'done'}];
+const opts=[
+ {k:'A',name:'Now',h:118,desc:'Slim strip. The most room for tasks, but you only see a thin slice of the picture.',img:'lavender-nook.jpg',pos:'center 62%',fs:28},
+ {k:'B',name:'A bit taller',h:160,desc:'Shows the headphones and the cat properly while still leaving plenty of list.',img:'lavender-nook.jpg',pos:'center 58%',fs:30},
+ {k:'C',name:'Tall',h:210,desc:'A real hero picture. Looks great, takes about a quarter of the screen.',img:'lavender-nook.jpg',pos:'center 56%',fs:32},
+ {k:'D',name:'Full-width, under the status bar',h:230,bleed:true,desc:'Runs edge to edge up behind the clock and melts into the background. The most atmospheric.',img:'lavender-nook.jpg',pos:'center 54%',fs:32}];
+document.getElementById('row').innerHTML=opts.map(o=>{
+ const rows=tasks.map(k=>`<li class="item ${k.cls||''}"><button class="tap">${k.cls==='done'?boxOn:box}</button><div class="txt"><span>${k.t}</span>${k.d?`<span class="due ${k.d[1]}">${k.d[0]}</span>`:''}</div><span class="pri">${k.cls==='done'?'':chev(k.p,k.c)}</span><button class="tap" style="width:36px">${more}</button></li>`).join('');
+ return `<figure><div class="phone">
+  <div class="status" style="position:relative;z-index:3"><span>9:41</span><span>● ● ▮</span></div>
+  <div class="banner ${o.bleed?'bleed':''}" style="height:${o.h}px"><img src="${o.img}" alt="" style="object-position:${o.pos}"><span class="hint">Notes ›</span><div class="t"><h2 style="font-size:${o.fs}px">Today</h2><p>Sunday, 6 December</p></div></div>
+  <div class="sum"><span><b>1 of 6</b> completed</span><span>17%</span></div>
+  <ul class="list">${rows}</ul>
+  <div class="fade"></div><div class="plus"><svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></div><i class="gesture"></i>
+ </div><figcaption><b><em>${o.k}</em>${o.name} · ${o.h} px</b>${o.desc}<br><span class="n"></span></figcaption></figure>`}).join('');
+document.querySelectorAll('.phone').forEach(p=>{const lim=p.getBoundingClientRect().bottom-96;const n=[...p.querySelectorAll('.item')].filter(i=>i.getBoundingClientRect().bottom<=lim).length;p.parentElement.querySelector('.n').textContent='Room for '+n+' tasks above the + button';});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. Cove is always dark, so both day and night use these values. -->
+    <style name="Theme.cove" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/cove_background</item>
+        <item name="android:colorBackground">@color/cove_background</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

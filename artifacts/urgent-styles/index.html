@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove urgent styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product review, the app's own night palette.
+   IDEA: four real Cove task lists laid side by side, like a design crit wall.
+   PICTURE: the task cards themselves, at true size.
+   COLOUR and TYPE: Cove dark (#0e1517, teal accent, red for danger); Space Grotesk titles, Inter body.
+   LAYOUT: modest title, then a 2x2 grid of options that stacks on narrow screens. */
+:root{color-scheme:dark;--bg:#0e1517;--surface:#141d20;--muted:#111a1c;--border:#243033;--border-muted:#1e292c;--ink:#e8eeee;--strong:#f4f7f7;--soft:#a3b0b2;--faint:#7e8c8f;--accent:#3fd9a6;--danger:#e5484d;--danger-text:#f0605d;--danger-surface:#24181b;--danger-border:#3a2529;--ring:#6b7a7d;--dots:#8c9a9c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{margin:0 0 8px;font:700 clamp(32px,4vw,44px)/1.05 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;color:var(--strong);text-wrap:balance}
+.lede{margin:0 0 32px;max-width:62ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--muted);border:1px solid var(--border-muted);border-radius:16px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px}
+.panel.current{border-color:#2a383b}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.letter{font:700 22px 'Space Grotesk',Inter,sans-serif;color:var(--accent)}
+.title{font-size:17px;font-weight:600;color:var(--strong)}
+.badge{font-size:12px;color:var(--soft);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.desc{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--soft)}
+.card{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 6px 4px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.card .t{flex:1;font-size:15px}
+.ring{flex:none}
+.due{flex:none;font-size:13px;color:var(--danger-text);white-space:nowrap}
+.pill{flex:none;font-size:12px;font-weight:600;color:var(--danger-text);background:#2a1a1d;border:1px solid var(--danger-border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag{flex:none;font-size:12px;font-weight:600;color:var(--danger-text)}
+.dots{flex:none;width:36px;display:flex;justify-content:center}
+.legend{margin:2px 0 0;font-size:13px;color:var(--faint)}
+/* Card treatments */
+.solid{background:var(--danger-surface);border-color:var(--danger-border);box-shadow:inset 3px 0 0 var(--danger)}
+.glow{background:linear-gradient(90deg,#2c181b 0%,#1b1b1d 45%,var(--surface) 100%);border-color:#33262a}
+.tint{background:var(--danger-surface);border-color:var(--danger-border)}
+.outline{border-color:#b9413f}
+.strip{box-shadow:inset 3px 0 0 var(--danger)}
+footer{margin-top:28px;font-size:13px;color:var(--faint)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.due,.pill{font-size:12px}.card{gap:8px}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>How should urgent tasks look?</h1>
+  <p class="lede">Each option shows the same three tasks: one urgent, one overdue, one normal. Pick the one where you can tell urgent and overdue apart at a glance.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Sample tasks. Colours are the app's real theme values.</footer>
+</main>
+<script>
+{
+  const chevrons = {
+    urgent: ['M5 8l5-4.5L15 8M5 12l5-4.5 5 4.5M5 16l5-4.5 5 4.5', '#f0605d', 'Urgent priority'],
+    normal: ['M5 12.5l5-4.5 5 4.5', '#5b9bfa', 'Normal priority'],
+  };
+  const prio = (p) => `<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="${chevrons[p][2]}"><path d="${chevrons[p][0]}" fill="none" stroke="${chevrons[p][1]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ring = '<svg class="ring" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#6b7a7d" stroke-width="1.6"/></svg>';
+  const dots = '<span class="dots"><svg width="4" height="16" viewBox="0 0 4 16" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="#8c9a9c"/><circle cx="2" cy="8" r="1.6" fill="#8c9a9c"/><circle cx="2" cy="14" r="1.6" fill="#8c9a9c"/></svg></span>';
+  const card = (cls, text, extra, p) => `<div class="card ${cls}">${ring}<span class="t">${text}</span>${extra}${prio(p)}${dots}</div>`;
+
+  const overdueText = '<span class="due">Overdue · Thu, 3 Dec</span>';
+  const options = [
+    {
+      letter: 'A', title: 'Same red for both', current: true,
+      desc: 'Urgent and overdue both get the red tint and left strip. Strong, but the two look identical.',
+      urgent: card('solid', 'Reply to the landlord', '', 'urgent'),
+      overdue: card('solid', 'Renew car insurance', overdueText, 'normal'),
+    },
+    {
+      letter: 'B', title: 'Urgent glows, overdue is solid',
+      desc: 'Urgent gets a soft red glow fading in from the left. Overdue keeps the full red card, so it is still the loudest.',
+      urgent: card('glow', 'Reply to the landlord', '', 'urgent'),
+      overdue: card('solid', 'Renew car insurance', overdueText, 'normal'),
+    },
+    {
+      letter: 'C', title: 'Urgent is red, overdue is a label',
+      desc: 'Only urgent tasks get the red card. Overdue tasks stay a normal card with a red "Overdue" pill.',
+      urgent: card('tint', 'Reply to the landlord', '', 'urgent'),
+      overdue: card('', 'Renew car insurance', '<span class="pill">Overdue · 3 Dec</span>', 'normal'),
+    },
+    {
+      letter: 'D', title: 'Urgent outlined, overdue filled',
+      desc: 'Urgent gets a red outline and a small "Urgent" word on a dark card. Overdue stays filled red.',
+      urgent: card('outline', 'Reply to the landlord', '<span class="tag">Urgent</span>', 'urgent'),
+      overdue: card('solid', 'Renew car insurance', overdueText, 'normal'),
+    },
+  ];
+  const normal = card('', 'Buy groceries for the week', '', 'normal');
+
+  document.getElementById('grid').innerHTML = options.map((o) => `
+    <section class="panel${o.current ? ' current' : ''}" aria-label="Option ${o.letter}">
+      <div class="head"><span class="letter">${o.letter}</span><span class="title">${o.title}</span>${o.current ? '<span class="badge">In the app now</span>' : ''}</div>
+      <p class="desc">${o.desc}</p>
+      ${o.urgent}${o.overdue}${normal}
+    </section>`).join('');
+}
+</script>
+</body>
+</html>

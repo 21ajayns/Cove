@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove checkbox styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product review in the app's own night palette.
+   IDEA: a design crit wall of real Cove task lists, one per checkbox style.
+   PICTURE: the task cards themselves, live: click the corner square to complete the task.
+   COLOUR and TYPE: Cove dark (#0e1517, mint accent #3fd9a6, red for urgent); Space Grotesk titles, Inter body.
+   LAYOUT: modest title, then a grid of options that stacks on narrow screens. */
+:root{color-scheme:dark;--bg:#0e1517;--surface:#141d20;--muted:#111a1c;--raised:#1a2528;--border:#243033;--border-muted:#1e292c;--ink:#e8eeee;--strong:#f4f7f7;--soft:#a3b0b2;--faint:#7e8c8f;--accent:#3fd9a6;--accent-ink:#0b1a16;--ring:#6b7a7d;--danger-surface:#24181b;--danger-border:#3a2529;--h:54px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{margin:0 0 8px;font:700 clamp(32px,4vw,44px)/1.05 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;color:var(--strong);text-wrap:balance}
+.lede{margin:0 0 32px;max-width:66ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--muted);border:1px solid var(--border-muted);border-radius:16px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px}
+.wide{grid-column:1/-1}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.letter{font:700 22px 'Space Grotesk',Inter,sans-serif;color:var(--accent)}
+.title{font-size:17px;font-weight:600;color:var(--strong)}
+.badge{font-size:12px;color:var(--soft);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.desc{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--soft)}
+
+/* Task card: the corner square is as tall as the card */
+.card{display:flex;align-items:center;gap:14px;min-height:var(--h);padding-right:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:background .15s,border-color .15s}
+.card.urgent{background:var(--danger-surface);border-color:var(--danger-border)}
+.card.done{background:var(--muted);border-color:var(--border-muted)}
+.card .t{flex:1;font-size:15px;padding:12px 0}
+.card.done .t{color:var(--faint);text-decoration:line-through}
+.prio{flex:none}
+.card.done .prio{display:none}
+
+.cell{flex:none;align-self:stretch;width:var(--h);min-height:var(--h);display:grid;place-items:center;padding:0;border:none;background:none;cursor:pointer;transition:background .15s,border-color .15s}
+.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.cell svg{transition:opacity .12s,transform .12s}
+.tick{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cell:active svg{transform:scale(.88)}
+
+/* E: divider line, empty until hover */
+.e .cell{border-right:1px solid var(--border)}
+.e.urgent .cell{border-right-color:var(--danger-border)}
+.e .cell svg{opacity:0}
+.e .tick{stroke:var(--accent)}
+.e .cell:hover{background:rgba(63,217,166,.08)}
+.e .cell:hover svg{opacity:.45}
+.e.done .cell{background:var(--accent);border-right-color:var(--accent)}
+.e.done .cell svg{opacity:1}
+.e.done .tick{stroke:var(--accent-ink)}
+
+/* F: tinted block */
+.f .cell{background:var(--raised)}
+.f.urgent .cell{background:#2e1d21}
+.f .cell svg{opacity:.25}
+.f .tick{stroke:var(--soft)}
+.f .cell:hover{background:#21302f}
+.f .cell:hover svg{opacity:.7}
+.f .cell:hover .tick{stroke:var(--accent)}
+.f.done .cell{background:var(--accent)}
+.f.done .cell svg{opacity:1}
+.f.done .tick{stroke:var(--accent-ink)}
+
+/* G: mint edge, block fills when done */
+.g .cell{background:rgba(63,217,166,.06);box-shadow:inset 3px 0 0 var(--accent)}
+.g.urgent .cell{background:rgba(240,96,93,.06);box-shadow:inset 3px 0 0 #f0605d}
+.g .cell svg{opacity:0}
+.g .tick{stroke:var(--accent)}
+.g .cell:hover svg{opacity:.5}
+.g.done .cell{background:var(--accent);box-shadow:none}
+.g.done .cell svg{opacity:1}
+.g.done .tick{stroke:var(--accent-ink)}
+
+/* D (reference): big square inside the card */
+.d .cell{width:52px}
+.d .cell .bx{width:28px;height:28px;border:2px solid var(--ring);border-radius:7px;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.d .cell svg{opacity:0}
+.d .cell:hover .bx{border-color:var(--accent)}
+.d.done .bx{background:var(--accent);border-color:var(--accent)}
+.d.done .cell svg{opacity:1}
+.d .tick{stroke:var(--accent-ink)}
+.d.card{gap:6px}
+
+footer{margin-top:28px;font-size:13px;color:var(--faint)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Full-height corner checkbox</h1>
+  <p class="lede">The whole left corner of each card is the checkbox: a square as tall as the card. Click it to mark the task done, click again to undo. Three looks for the same idea, with option D below for comparison.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Sample tasks. Colours are the app's real theme values.</footer>
+</main>
+<script>
+{
+  const options = [
+    { key: 'e', letter: 'E', title: 'Square with a divider', desc: 'A thin line separates the square from the text. Empty until you hover, then fills mint with a dark tick when done.' },
+    { key: 'f', letter: 'F', title: 'Tinted square', desc: 'The square is a slightly lighter block with a faint tick, so it reads as a button. Turns solid mint when done.' },
+    { key: 'g', letter: 'G', title: 'Coloured edge', desc: 'A soft tint with a coloured strip on the left (red on urgent tasks). The whole square turns mint when done.' },
+    { key: 'd', letter: 'D', title: 'Big square inside (from before)', desc: 'For comparison: the box you picked, sitting inside the card.' },
+  ];
+  const tasks = [
+    { text: 'Reply to the landlord', prio: 'urgent', done: false },
+    { text: 'Buy groceries for the week', prio: 'normal', done: false },
+    { text: 'Pay electricity bill', prio: 'normal', done: true },
+  ];
+  const chev = {
+    urgent: '<path d="M5 8l5-4.5L15 8M5 12l5-4.5 5 4.5M5 16l5-4.5 5 4.5" fill="none" stroke="#f0605d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    normal: '<path d="M5 12.5l5-4.5 5 4.5" fill="none" stroke="#5b9bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  const tick = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="tick" d="M4 9.4l3.2 3.2L14 5.6"/></svg>';
+  const card = (key, t) => `
+    <div class="card ${key}${t.prio === 'urgent' && !t.done ? ' urgent' : ''}${t.done ? ' done' : ''}" data-urgent="${t.prio === 'urgent'}">
+      <button class="cell" aria-pressed="${t.done}" aria-label="${t.done ? 'Mark not complete' : 'Mark complete'}">
+        ${key === 'd' ? `<span class="bx">${tick}</span>` : tick}
+      </button>
+      <span class="t">${t.text}</span>
+      <svg class="prio" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${chev[t.prio]}</svg>
+    </div>`;
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = options.map((o) => `
+    <section class="panel${o.key === 'd' ? '' : ''}" aria-label="${o.title}">
+      <div class="head"><span class="letter">${o.letter}</span><span class="title">${o.title}</span>${o.key === 'd' ? '<span class="badge">Earlier pick</span>' : ''}</div>
+      <p class="desc">${o.desc}</p>
+      ${tasks.map((t) => card(o.key, t)).join('')}
+    </section>`).join('');
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cell');
+    if (!btn) return;
+    const c = btn.closest('.card');
+    const done = !c.classList.contains('done');
+    c.classList.toggle('done', done);
+    c.classList.toggle('urgent', !done && c.dataset.urgent === 'true');
+    btn.setAttribute('aria-pressed', done);
+    btn.setAttribute('aria-label', done ? 'Mark not complete' : 'Mark complete');
+  });
+}
+</script>
+</body>
+</html>

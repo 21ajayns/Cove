@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cove font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&family=Nunito:wght@400;700;800&family=Figtree:wght@400;600;700&family=Rubik:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product review in the app's own night palette.
+   IDEA: a type specimen wall where every specimen is a real Cove "Today" screen.
+   PICTURE: the mini screens themselves, each set in its own font.
+   COLOUR and TYPE: Cove dark (#0e1517, mint #3fd9a6, red/orange/blue chevrons); page chrome in system sans so the samples stand out.
+   LAYOUT: title + size switch, then a 3-column grid of specimens that stacks on narrow screens. */
+:root{color-scheme:dark;--bg:#0e1517;--surface:#141d20;--muted:#111a1c;--border:#243033;--border-muted:#1e292c;--ink:#e8eeee;--strong:#f4f7f7;--soft:#a3b0b2;--faint:#7e8c8f;--accent:#3fd9a6;--danger-surface:#24181b;--danger-border:#3a2529;--size:15px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,'Segoe UI',sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{margin:0 0 8px;font:700 clamp(30px,4vw,42px)/1.05 system-ui,'Segoe UI',sans-serif;letter-spacing:-.02em;color:var(--strong);text-wrap:balance}
+.lede{margin:0 0 20px;max-width:66ch;color:var(--soft)}
+.sizes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}
+.sizes span{font-size:14px;color:var(--soft);margin-right:4px}
+.sizes button{min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.sizes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.spec{background:var(--muted);border:1px solid var(--border-muted);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.spec.now{border-color:#2a383b}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:system-ui,'Segoe UI',sans-serif}
+.name{font-size:15px;font-weight:600;color:var(--accent)}
+.badge{font-size:12px;color:var(--soft);border:1px solid var(--border);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.why{margin:0 0 6px;font:13px/1.45 system-ui,'Segoe UI',sans-serif;color:var(--faint)}
+.today{margin:4px 0 0;font-size:calc(var(--size) * 2.4);font-weight:700;line-height:1.1;letter-spacing:-.01em;color:var(--strong)}
+.date{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:calc(var(--size) - 1px);color:var(--soft);margin-bottom:6px}
+.date b{font-weight:400;color:var(--accent)}
+.card{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.card.urgent{background:var(--danger-surface);border-color:var(--danger-border)}
+.box{flex:none;width:22px;height:22px;border:2px solid #6b7a7d;border-radius:6px}
+.t{flex:1;font-size:var(--size);font-weight:600}
+.add{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;border:1px solid #2a383b;border-radius:12px;background:var(--surface);font-size:var(--size);color:var(--faint);margin-top:4px}
+.plus{flex:none;width:32px;height:32px;border-radius:50%;background:#2fbf8f;display:grid;place-items:center}
+footer{margin-top:28px;font-size:13px;color:var(--faint)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Font options for Cove</h1>
+  <p class="lede">Each card is the Today screen set in a different font, at the app's real sizes. The ones after Outfit all have taller lowercase letters, so they read bigger at the same size. Use the switch to try a larger text size too.</p>
+  <div class="sizes" role="group" aria-label="Text size">
+    <span>Text size</span>
+    <button data-size="15" aria-pressed="true">15 px (now)</button>
+    <button data-size="16" aria-pressed="false">16 px</button>
+    <button data-size="17" aria-pressed="false">17 px</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <footer>Sample tasks. All fonts are free and can be bundled with the app for offline use.</footer>
+</main>
+<script>
+{
+  const fonts = [
+    { name: 'Outfit', family: "'Outfit'", now: true, why: 'Geometric and clean, but small lowercase letters.' },
+    { name: 'Lexend', family: "'Lexend'", why: 'Made for easy reading. Wide letters, looks big and friendly.' },
+    { name: 'Plus Jakarta Sans', family: "'Plus Jakarta Sans'", why: 'Modern and stylish, like Outfit but taller and crisper.' },
+    { name: 'Manrope', family: "'Manrope'", why: 'Clean and slightly techy, very clear at small sizes.' },
+    { name: 'Sora', family: "'Sora'", why: 'Geometric like Outfit, but wider and much larger on screen.' },
+    { name: 'Nunito', family: "'Nunito'", why: 'Rounded ends, soft and friendly, a calmer cousin of Comfortaa.' },
+    { name: 'Figtree', family: "'Figtree'", why: 'Simple and warm, very easy to read in lists.' },
+    { name: 'Rubik', family: "'Rubik'", why: 'Slightly rounded corners, bold and solid.' },
+    { name: 'Poppins', family: "'Poppins'", why: 'Popular geometric font, round letters, big on screen.' },
+  ];
+  const tasks = [
+    ['maria cart 7', 'urgent'],
+    ['mario super bros 2', 'high'],
+    ['Buy groceries for the week', 'normal'],
+  ];
+  const chev = {
+    urgent: ['M5 8l5-4.5L15 8M5 12l5-4.5 5 4.5M5 16l5-4.5 5 4.5', '#f0605d'],
+    high: ['M5 10l5-4.5 5 4.5M5 14l5-4.5 5 4.5', '#f59e4b'],
+    normal: ['M5 12.5l5-4.5 5 4.5', '#5b9bfa'],
+  };
+  const icon = (p) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${chev[p][0]}" fill="none" stroke="${chev[p][1]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  document.getElementById('grid').innerHTML = fonts.map((f) => `
+    <section class="spec${f.now ? ' now' : ''}" aria-label="${f.name}">
+      <div class="meta"><span class="name">${f.name}</span>${f.now ? '<span class="badge">In the app now</span>' : ''}</div>
+      <p class="why">${f.why}</p>
+      <div style="font-family:${f.family},sans-serif">
+        <p class="today">Today</p>
+        <div class="date"><span>Sunday, 6 December</span><b>0 of 3 completed</b></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${tasks.map(([t, p]) => `<div class="card${p === 'urgent' ? ' urgent' : ''}"><span class="box"></span><span class="t">${t}</span>${icon(p)}</div>`).join('')}
+          <div class="add"><span class="plus"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Add something for today…</div>
+        </div>
+      </div>
+    </section>`).join('');
+
+  const sizes = document.querySelector('.sizes');
+  sizes.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.documentElement.style.setProperty('--size', b.dataset.size + 'px');
+    sizes.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  });
+}
+</script>
+</body>
+</html>
